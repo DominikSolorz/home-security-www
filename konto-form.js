@@ -26,6 +26,44 @@ for(const form of document.querySelectorAll('form[data-hs-public-example]')){
       if(el.dataset.hsField==='password'&&repeat?.value)setError(repeat,error(repeat));
     });
   }
+  const pass=form.querySelector('[data-hs-field="password"]');
+  const again=form.querySelector('[data-hs-field="repeat"]');
+  function updatePasswordMeters(){
+    if(!pass||!again)return;
+    const valid=pass.value.length>=15&&pass.value.length<=128&&Boolean(pass.value.trim());
+    const matches=valid&&again.value===pass.value;
+    for(const [input,key,label,ok] of [[pass,'password','Hasło',valid],[again,'repeat','Powtórz hasło',matches]]){
+      const summary=form.querySelector('[data-hs-password-meter="'+key+'"]');
+      const rule=summary.parentElement.querySelector('[data-hs-meter-rule]');
+      const state=input.value?(ok?'valid':'invalid'):'idle';
+      const desc=state==='valid'?', warunek spełniony':state==='invalid'?', warunek niespełniony':'';
+      if(summary.dataset.state!==state){
+        summary.dataset.state=state;
+        summary.textContent=state==='idle'?'?':ok?'✓':'×';
+        summary.setAttribute('aria-label','Pomoc dla pola: '+label+desc);
+      }
+      rule.dataset.state=ok?'valid':'invalid';
+      rule.querySelector('[data-hs-rule-symbol]').textContent=ok?'✓':'×';
+      rule.querySelector('[data-hs-rule-status]').textContent=ok?', warunek spełniony':', warunek niespełniony';
+    }
+  }
+  for(const field of [pass,again])if(field){
+    field.addEventListener('input',updatePasswordMeters);
+    field.addEventListener('change',updatePasswordMeters);
+    field.addEventListener('focus',updatePasswordMeters);
+  }
+  for(const toggle of form.querySelectorAll('[data-hs-password-meter]')){
+    const rules=toggle.parentElement.querySelector('[data-hs-rules-pop]');
+    toggle.addEventListener('click',()=>{
+      rules.hidden=!rules.hidden;
+      toggle.setAttribute('aria-expanded',String(!rules.hidden));
+    });
+    toggle.parentElement.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&!rules.hidden){rules.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();}
+    });
+  }
+  window.addEventListener('pageshow',updatePasswordMeters);
+  updatePasswordMeters();
   check.disabled=false;
   check.addEventListener('click',()=>{
     let first=null;
