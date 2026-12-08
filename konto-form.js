@@ -30,21 +30,25 @@ for(const form of document.querySelectorAll('form[data-hs-public-example]')){
   const again=form.querySelector('[data-hs-field="repeat"]');
   function updatePasswordMeters(){
     if(!pass||!again)return;
-    const valid=pass.value.length>=15&&pass.value.length<=128&&Boolean(pass.value.trim());
-    const matches=valid&&again.value===pass.value;
-    for(const [input,key,label,ok] of [[pass,'password','Hasło',valid],[again,'repeat','Powtórz hasło',matches]]){
+    const length=pass.value.length>=15,nonblank=Boolean(pass.value.trim()),limit=pass.value.length<=128;
+    const valid=length&&nonblank&&limit;
+    const match=Boolean(again.value)&&again.value===pass.value;
+    for(const [input,key,label,ok,checks] of [[pass,'password','Hasło',valid,{length,nonblank,limit}],[again,'repeat','Powtórz hasło',valid&&match,{match,strong:valid}]]){
       const summary=form.querySelector('[data-hs-password-meter="'+key+'"]');
-      const rule=summary.parentElement.querySelector('[data-hs-meter-rule]');
       const state=input.value?(ok?'valid':'invalid'):'idle';
-      const desc=state==='valid'?', warunek spełniony':state==='invalid'?', warunek niespełniony':'';
+      const desc=state==='valid'?', wszystkie warunki spełnione':state==='invalid'?', nie wszystkie warunki spełnione':'';
       if(summary.dataset.state!==state){
         summary.dataset.state=state;
         summary.textContent=state==='idle'?'?':ok?'✓':'×';
         summary.setAttribute('aria-label','Pomoc dla pola: '+label+desc);
       }
-      rule.dataset.state=ok?'valid':'invalid';
-      rule.querySelector('[data-hs-rule-symbol]').textContent=ok?'✓':'×';
-      rule.querySelector('[data-hs-rule-status]').textContent=ok?', warunek spełniony':', warunek niespełniony';
+      for(const rule of summary.parentElement.querySelectorAll('[data-hs-meter-rule]')){
+        const met=checks[rule.dataset.hsMeterRule];
+        const current=input.value?(met?'valid':'invalid'):'idle';
+        rule.dataset.state=current;
+        rule.querySelector('[data-hs-rule-symbol]').textContent=current==='idle'?'–':met?'✓':'×';
+        rule.querySelector('[data-hs-rule-status]').textContent=current==='idle'?', jeszcze niesprawdzony':met?', warunek spełniony':', warunek niespełniony';
+      }
     }
   }
   for(const field of [pass,again])if(field){
