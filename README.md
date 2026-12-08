@@ -1,2 +1,3 @@
-# home-security-www
-Strona publiczna Home Security. Wyłącznie pliki statyczne, bez danych klientów i sekretów.
+# Home Security WWW
+
+Publiczna strona projektu. Repozytorium zawiera wyłącznie statyczne pliki WWW, bez zaplecza, poświadczeń i nagrań. Zmiany w źródłowym projekcie nie publikują się automatycznie.
