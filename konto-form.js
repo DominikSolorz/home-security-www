@@ -72,7 +72,7 @@ for(const form of document.querySelectorAll('form[data-hs-public-example]')){
   check.addEventListener('click',()=>{
     let first=null;
     for(const el of inputs){const msg=error(el);setError(el,msg);if(msg&&!first)first=el;}
-    status.textContent=first?'Sprawdź zaznaczone pola.':'Pola są poprawne. Nic nie zostało wysłane.';
+    status.textContent=first?'Sprawdź zaznaczone pola.':(form.dataset.hsPublicExample==='register'?'Dane są poprawne. Rejestracja nie jest jeszcze aktywna; nic nie zostało wysłane.':form.dataset.hsPublicExample==='login'?'Dane są poprawne. Logowanie nie jest jeszcze aktywne; nic nie zostało wysłane.':'Pola są poprawne. Nic nie zostało wysłane.');
     if(first)first.focus();
   });
 }
