@@ -5,9 +5,12 @@
 'use strict';
 (function () {
   var AVATAR_KEY = 'hs-profil-avatar';
+  var NAME_KEY = 'hs-profil-name';
   var MAX_BYTES = 5 * 1024 * 1024;
   var SIZE = 256;
 
+  var nameInput = document.getElementById('profilNameInput');
+  var nameHeading = document.getElementById('profilNameHeading');
   var avatarBtn = document.getElementById('avatarBtn');
   var avatarImg = document.getElementById('avatarImg');
   var avatarInitials = document.getElementById('avatarInitials');
@@ -24,6 +27,20 @@
 
   var pending = null; /* data URL nowego zdjęcia albo null (usunięcie) */
   var hasPending = false;
+  var hasPendingName = false;
+
+  /* Inicjały biorą się z imienia i nazwiska użytkownika, nie są wpisane na sztywno.
+     Bez imienia pokazywany jest neutralny znak „?”. */
+  function initialsFromName(name) {
+    var parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '?';
+    return (parts[0].charAt(0) + (parts[1] ? parts[1].charAt(0) : '')).toUpperCase();
+  }
+  function updateNameUI() {
+    var name = nameInput ? nameInput.value.trim() : '';
+    if (nameHeading) nameHeading.textContent = name || 'Użytkownik';
+    if (avatarInitials) avatarInitials.textContent = initialsFromName(name);
+  }
 
   function showPreview(dataUrl) {
     if (!avatarPreview || !avatarPreviewImg) return;
@@ -56,6 +73,11 @@
   }
 
   function loadSaved() {
+    try {
+      var savedName = window.localStorage.getItem(NAME_KEY);
+      if (savedName && nameInput) nameInput.value = savedName;
+    } catch (e) { /* brak dostępu do pamięci — imię zostaje puste */ }
+    updateNameUI();
     try {
       var saved = window.localStorage.getItem(AVATAR_KEY);
       if (saved) showPhoto(saved);
@@ -120,23 +142,33 @@
     setStatus('Zdjęcie zostanie usunięte — wrócą inicjały. Kliknij „Zapisz zmiany”.');
   });
 
+  if (nameInput) nameInput.addEventListener('input', function () {
+    updateNameUI();
+    hasPendingName = true;
+    setSaveEnabled(true);
+  });
+
   if (saveBtn) saveBtn.addEventListener('click', function () {
-    if (!hasPending) return;
+    if (!hasPending && !hasPendingName) return;
     try {
-      if (pending) {
-        window.localStorage.setItem(AVATAR_KEY, pending);
-        showPhoto(pending);
-      } else {
-        window.localStorage.removeItem(AVATAR_KEY);
-        showInitials();
+      if (hasPending) {
+        if (pending) {
+          window.localStorage.setItem(AVATAR_KEY, pending);
+          showPhoto(pending);
+        } else {
+          window.localStorage.removeItem(AVATAR_KEY);
+          showInitials();
+        }
       }
-      setStatus('Zapisano — zdjęcie jest zapisane tylko w tej przeglądarce. Zapis na koncie wymaga osobnej integracji.');
+      if (hasPendingName && nameInput) window.localStorage.setItem(NAME_KEY, nameInput.value.trim());
+      setStatus('Zapisano — zmiany są zapisane tylko w tej przeglądarce. Zapis na koncie wymaga osobnej integracji.');
     } catch (e) {
-      setStatus('Nie udało się zapisać zdjęcia w tej przeglądarce — spróbuj mniejszy plik.');
+      setStatus('Nie udało się zapisać zmian w tej przeglądarce — spróbuj mniejszy plik.');
       return;
     }
     hidePreview();
     hasPending = false;
+    hasPendingName = false;
     setSaveEnabled(false);
   });
 
