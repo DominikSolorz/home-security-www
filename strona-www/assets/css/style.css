@@ -248,3 +248,18 @@ img,svg,video{max-width:100%;height:auto}
 .platform-card p{color:var(--muted);margin:0}
 @media(min-width:601px) and (max-width:1024px){.platform-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.platform-cards{grid-template-columns:1fr}}
+
+/* Four illustrative photos share a single sprite; no live camera is accessed. */
+.example-camera-photo{display:block;width:100%;aspect-ratio:3/2;background-color:var(--card);background-image:url("../img/kamery-przyklady.webp");background-size:200% 200%;background-repeat:no-repeat}
+.example-camera-photo[data-camera-view="wejscie"]{background-position:left top}
+.example-camera-photo[data-camera-view="ogrod"]{background-position:right top}
+.example-camera-photo[data-camera-view="garaz"]{background-position:left bottom}
+.example-camera-photo[data-camera-view="salon"]{background-position:right bottom}
+.cam-main-picture{aspect-ratio:3/2}
+.example-cameras h3{margin:.75rem 0 .4rem;font-size:.9rem}
+.live-preview .cam-grid.example-camera-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+.cam-tile.camera-example-option{display:grid;align-content:start;min-width:0;min-height:44px;padding:0;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.camera-example-option strong{padding:.35rem .45rem;overflow-wrap:anywhere}
+.camera-example-option[aria-pressed="true"],.camera-example-option:hover{border-color:var(--accent)}
+.camera-example-option:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(min-width:1025px){.example-camera-grid .example-camera-photo{aspect-ratio:3/2}}
