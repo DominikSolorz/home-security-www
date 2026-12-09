@@ -11,6 +11,7 @@
   var avatarBtn = document.getElementById('avatarBtn');
   var avatarImg = document.getElementById('avatarImg');
   var avatarInitials = document.getElementById('avatarInitials');
+  var avatarPlaceholderNote = document.getElementById('avatarPlaceholderNote');
   var avatarPreview = document.getElementById('avatarPreview');
   var avatarPreviewImg = document.getElementById('avatarPreviewImg');
   var avatarInput = document.getElementById('avatarInput');
@@ -39,11 +40,13 @@
     avatarImg.src = dataUrl;
     avatarImg.hidden = false;
     avatarInitials.hidden = true;
+    if (avatarPlaceholderNote) avatarPlaceholderNote.hidden = true;
   }
   function showInitials() {
     avatarImg.removeAttribute('src');
     avatarImg.hidden = true;
     avatarInitials.hidden = false;
+    if (avatarPlaceholderNote) avatarPlaceholderNote.hidden = false;
   }
   function setStatus(text) {
     if (statusEl) statusEl.textContent = text;
