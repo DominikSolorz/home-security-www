@@ -71,3 +71,15 @@ img,video{max-width:100%}
 .drag-exit .drag-hint{opacity:.65;font-weight:400}
 /* --- Wyloguj się --- */
 .top-actions .logout{color:var(--copper);border-color:#a9571c}
+
+/* --- Mój profil: zdjęcie w kole awatara --- */
+.profil-photo{display:grid;gap:.8rem;margin-top:1rem}
+.profil-preview img{display:block;width:100%;max-width:240px;aspect-ratio:1/1;object-fit:cover;border:2px solid var(--accent);border-radius:12px}
+.profil-head{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.profil-avatar{width:120px;height:120px;border-radius:50%;border:3px solid var(--accent);background:var(--tile);color:var(--accent);font-size:2.2rem;font-weight:800;display:grid;place-items:center;cursor:pointer;padding:0;overflow:hidden;flex:0 0 auto}
+.profil-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profil-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.profil-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.profil-sections{margin-top:1rem}
+.profil-sections .tile{text-decoration:none}
+@media(max-width:680px){.profil-avatar{width:96px;height:96px;font-size:1.8rem}.profil-fields{grid-template-columns:1fr}}
