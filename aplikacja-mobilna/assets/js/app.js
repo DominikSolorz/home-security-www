@@ -81,22 +81,77 @@ for(const form of document.querySelectorAll('form[data-hs-public-example]')){
     if(first)first.focus();
   });
 }
-/* --- Mobilne: przelaczanie kamer (przyciski [data-camera]) --- */
-for (const btn of document.querySelectorAll('[data-camera]')) {
-  btn.addEventListener('click', () => {
-    const name = btn.dataset.camera;
-    for (const b of document.querySelectorAll('[data-camera]'))
-      b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-    for (const view of document.querySelectorAll('[data-camera-view]'))
-      view.hidden = view.dataset.cameraView !== name;
-    const label = document.querySelector('[data-camera-name]');
-    if (label) label.textContent = name;
+/* --- Aplikacja mobilna: menu profilu (Wyloguj się / Strona główna) --- */
+const profileBtn = document.querySelector('[data-profile-btn]');
+const profileMenu = document.querySelector('[data-profile-menu]');
+if (profileBtn && profileMenu) {
+  profileBtn.addEventListener('click', () => {
+    const open = profileMenu.hidden;
+    profileMenu.hidden = !open;
+    profileBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', (e) => {
+    if (!profileMenu.hidden && !e.target.closest('[data-profile-menu]') && !e.target.closest('[data-profile-btn]')) {
+      profileMenu.hidden = true;
+      profileBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !profileMenu.hidden) {
+      profileMenu.hidden = true;
+      profileBtn.setAttribute('aria-expanded', 'false');
+      profileBtn.focus();
+    }
   });
 }
-/* --- Mobilne: pelny ekran podgladu --- */
+
+/* --- Aplikacja mobilna: lista kamer ze stanami --- */
+const frame = document.querySelector('#app-camera-frame');
+const camName = document.querySelector('[data-camera-name]');
+const camNote = document.querySelector('[data-camera-status-note]');
+const camButtons = [...document.querySelectorAll('.cam-item[data-camera]')];
+function statusText(status) {
+  if (status === 'online') return 'Kamera online. Obraz to przykład — ta strona nie pokazuje transmisji z kamer ani prywatnych nagrań.';
+  if (status === 'offline') return 'Kamera offline — podgląd niedostępny. Sprawdź, czy komputer z aplikacją Windows jest włączony.';
+  return 'Brak dostępu do tej kamery. Poproś właściciela o udostępnienie podglądu.';
+}
+for (const btn of camButtons) {
+  btn.addEventListener('click', () => {
+    const status = btn.dataset.cameraStatus;
+    for (const b of camButtons) b.setAttribute('aria-pressed', String(b === btn));
+    if (camName) camName.textContent = btn.dataset.cameraLabel;
+    if (camNote) camNote.textContent = statusText(status);
+    if (frame && status === 'online') {
+      frame.dataset.cameraView = btn.dataset.camera;
+      frame.setAttribute('aria-label', 'Przykładowy kadr: ' + btn.dataset.cameraLabel);
+    }
+  });
+}
+
+/* --- Aplikacja mobilna: odsłuch (przykład, bez prawdziwego dźwięku) --- */
+const listenBtn = document.querySelector('[data-listen]');
+if (listenBtn) listenBtn.addEventListener('click', () => {
+  const on = listenBtn.getAttribute('aria-pressed') === 'true';
+  listenBtn.setAttribute('aria-pressed', String(!on));
+  listenBtn.textContent = on ? 'Włącz odsłuch' : 'Wyłącz odsłuch';
+  if (camNote) camNote.textContent = on
+    ? 'Odsłuch wyłączony.'
+    : 'Odsłuch (przykład) włączony. Dźwięk z tej kamery nie jest dostępny w podglądzie WWW — mikrofon ustawia właściciel w Windows.';
+});
+
+/* --- Aplikacja mobilna: pełny ekran podglądu --- */
 const fsBtn = document.querySelector('[data-fullscreen]');
 if (fsBtn) fsBtn.addEventListener('click', () => {
   const stage = document.querySelector('[data-camera-stage]') || document.documentElement;
   if (document.fullscreenElement) document.exitFullscreen();
   else if (stage.requestFullscreen) stage.requestFullscreen();
+});
+
+/* --- Aplikacja mobilna: opcje osi czasu --- */
+const axisCheck = document.querySelector('[data-axis-check]');
+if (axisCheck) axisCheck.addEventListener('click', () => {
+  const range = document.querySelector('[data-axis-range]');
+  const status = document.querySelector('[data-axis-status]');
+  const minutes = range ? range.value : '15';
+  if (status) status.textContent = 'Przykładowy zakres: ostatnie ' + minutes + ' minut. To tylko przykład — bez prawdziwych nagrań.';
 });

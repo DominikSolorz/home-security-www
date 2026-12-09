@@ -1,2 +1,135 @@
-/* Existing mobile subpages use the shared public Home Security palette. */
+/* Aplikacja mobilna — pomarańczowo-czarny styl (brief).
+   Wspólne komponenty (stopka, formularze, przyciski) biorą ze strony WWW. */
 @import url("../../../strona-www/assets/css/style.css?v=navi-20261209");
+
+:root{
+  --mob-bg:#15191d; --mob-panel:#20262c; --mob-card:#293139; --mob-text:#f2f4f3;
+  --mob-muted:#b7bec3; --mob-accent:#ff7a1a; --mob-accent-ink:#1a1206;
+  --mob-red:#e5484d; --mob-green:#3fb950; --mob-border:#39434c; --mob-radius:14px;
+}
+
+/* --- Podstawa aplikacji --- */
+body.app{background:var(--mob-bg);color:var(--mob-text);}
+body.app.has-bottom-nav{padding-bottom:72px;}
+.app a{color:var(--mob-accent);}
+.app .mobile-note{background:var(--mob-panel);color:var(--mob-muted);border-bottom:1px solid var(--mob-border);}
+
+/* --- Nagłówek aplikacji: logo, tytuł, profil --- */
+.app-header{position:sticky;top:0;z-index:30;background:var(--mob-panel);border-bottom:1px solid var(--mob-border);}
+.app-header .shell{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;padding:.55rem 1rem;}
+.app-title h1{font-size:1.25rem;margin:0;line-height:1.2;}
+.app-title p{margin:.1rem 0 0;color:var(--mob-muted);font-size:.85rem;}
+.app-title .online{color:var(--mob-green);font-weight:700;}
+.app-profile{margin-left:auto;position:relative;}
+.app-avatar{width:44px;height:44px;border-radius:50%;border:2px solid var(--mob-accent);background:var(--mob-card);color:var(--mob-accent);font:inherit;font-weight:700;cursor:pointer;min-width:44px;min-height:44px;}
+.profile-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;background:var(--mob-card);border:1px solid var(--mob-border);border-radius:var(--mob-radius);padding:.4rem;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:40;}
+.profile-menu[hidden]{display:none;}
+.profile-menu a{display:block;padding:.7rem .8rem;border-radius:8px;color:var(--mob-text);text-decoration:none;}
+.profile-menu a:hover,.profile-menu a:focus-visible{background:var(--mob-panel);outline:none;}
+.profile-menu a.logout{color:var(--mob-accent);font-weight:700;}
+.profile-menu .profile-head{padding:.6rem .8rem;border-bottom:1px solid var(--mob-border);margin-bottom:.3rem;}
+.profile-menu .profile-head strong{display:block;}
+.profile-menu .profile-head span{color:var(--mob-muted);font-size:.85rem;}
+
+/* --- Układ: telefon jedna kolumna, tablet lista | podgląd | menu --- */
+.app-layout{display:grid;gap:1rem;padding:1rem;max-width:1200px;margin:0 auto;grid-template-columns:minmax(0,1fr);}
+.cam-stage{order:1;min-width:0;}
+.cam-list{order:3;min-width:0;}
+.app-menu{display:none;}
+@media (min-width:601px) and (max-width:1024px){
+  .app-layout{grid-template-columns:250px minmax(0,1fr) 190px;}
+  .cam-list{order:1;}
+  .cam-stage{order:2;}
+  .app-menu{display:block;order:3;}
+  .bottom-nav{display:none !important;}
+  body.app.has-bottom-nav{padding-bottom:0;}
+}
+
+/* --- Stałe menu po prawej (tablet) --- */
+.app-menu{position:sticky;top:84px;align-self:start;background:var(--mob-panel);border:1px solid var(--mob-border);border-radius:var(--mob-radius);padding:.75rem;}
+.app-menu h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mob-muted);margin:.2rem .3rem .6rem;}
+.app-menu a{display:block;padding:.65rem .7rem;border-radius:8px;color:var(--mob-text);text-decoration:none;}
+.app-menu a:hover,.app-menu a:focus-visible{background:var(--mob-card);outline:none;}
+.app-menu a[aria-current="page"]{background:var(--mob-card);color:var(--mob-accent);font-weight:700;}
+.app-menu .logout{display:block;margin-top:.7rem;background:var(--mob-accent);color:var(--mob-accent-ink);font-weight:700;text-align:center;}
+.app-menu .home-link{display:block;margin-top:.4rem;text-align:center;color:var(--mob-muted);}
+
+/* --- Podgląd kamery --- */
+.cam-frame{position:relative;aspect-ratio:16/9;background:#000;border:2px solid var(--mob-accent);border-radius:var(--mob-radius);overflow:hidden;}
+.cam-frame .example-camera-photo{position:absolute;inset:0;width:auto;aspect-ratio:auto;}
+.cam-frame .example-camera-photo[data-camera-view]{background-size:200% 200%;}
+.live-badge{position:absolute;top:.6rem;right:.6rem;background:var(--mob-red);color:#fff;font-weight:700;font-size:.8rem;padding:.25rem .6rem;border-radius:999px;letter-spacing:.05em;}
+.cam-time{position:absolute;left:.6rem;bottom:.6rem;background:rgba(0,0,0,.65);color:var(--mob-text);padding:.25rem .55rem;border-radius:8px;font-size:.85rem;}
+.cam-caption{margin:.5rem 0 0;font-weight:700;}
+.cam-status-note{margin:.4rem 0 0;color:var(--mob-muted);}
+.cam-status-note strong{color:var(--mob-accent);}
+
+/* --- Duży przycisk odsłuchu --- */
+.listen-btn{width:100%;min-height:56px;margin-top:.8rem;background:var(--mob-accent);color:var(--mob-accent-ink);border:0;border-radius:12px;font:inherit;font-size:1.1rem;font-weight:700;cursor:pointer;}
+.listen-btn[aria-pressed="true"]{background:var(--mob-card);color:var(--mob-accent);border:2px solid var(--mob-accent);}
+.listen-note{margin:.5rem 0 0;color:var(--mob-muted);font-size:.9rem;}
+.stage-actions{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap;}
+.stage-actions .btn{flex:1;min-width:44px;text-align:center;}
+
+/* --- Oś czasu --- */
+.timeline{margin-top:1rem;background:var(--mob-panel);border:1px solid var(--mob-border);border-radius:var(--mob-radius);padding:.9rem 1rem;}
+.timeline h2{margin:0 0 .6rem;font-size:1.05rem;}
+.timeline h2 span{float:right;color:var(--mob-accent);font-size:.85rem;font-weight:400;}
+.timeline-track{position:relative;height:12px;background:var(--mob-card);border-radius:6px;}
+.timeline-track .played{position:absolute;left:0;top:0;bottom:0;width:55%;background:var(--mob-accent);border-radius:6px;}
+.timeline-marker{position:absolute;left:55%;top:-6px;width:4px;height:24px;background:var(--mob-accent);border-radius:2px;}
+.timeline-times{display:flex;justify-content:space-between;color:var(--mob-muted);font-size:.8rem;margin-top:.35rem;}
+.timeline-event{margin:.7rem 0 0;}
+.timeline-event strong{color:var(--mob-accent);}
+.axis-options{margin-top:.8rem;border-top:1px solid var(--mob-border);padding-top:.7rem;}
+.axis-options summary{cursor:pointer;color:var(--mob-accent);font-weight:700;padding:.3rem 0;}
+.axis-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;align-items:end;}
+.axis-row label{display:grid;gap:.25rem;font-size:.9rem;color:var(--mob-muted);}
+.axis-row select{background:var(--mob-card);color:var(--mob-text);border:1px solid var(--mob-border);border-radius:8px;padding:.55rem;min-height:44px;font:inherit;}
+.axis-status{margin:.5rem 0 0;color:var(--mob-muted);font-size:.9rem;}
+
+/* --- Lista kamer ze stanami --- */
+.cam-list h2{font-size:1rem;margin:.2rem 0 .6rem;}
+.cam-list ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;}
+.cam-item{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;background:var(--mob-card);border:1px solid var(--mob-border);border-radius:12px;padding:.7rem .8rem;color:var(--mob-text);font:inherit;cursor:pointer;}
+.cam-item:hover,.cam-item:focus-visible{border-color:var(--mob-accent);outline:none;}
+.cam-item[aria-pressed="true"]{border-color:var(--mob-accent);box-shadow:0 0 0 1px var(--mob-accent);}
+.cam-item .cam-thumb{flex:0 0 64px;width:64px;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--mob-panel);}
+.cam-item .cam-thumb .example-camera-photo{width:100%;height:100%;aspect-ratio:auto;}
+.cam-item .cam-meta{min-width:0;flex:1;}
+.cam-item .cam-meta strong{display:block;overflow-wrap:anywhere;}
+.status{display:inline-flex;align-items:center;gap:.35rem;font-weight:700;font-size:.85rem;margin-top:.15rem;}
+.status .dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:0 0 10px;}
+.status-online{color:var(--mob-green);}
+.status-offline{color:#ff9a9e;}
+.status-noaccess{color:var(--mob-accent);}
+
+/* --- Karta zdarzenia --- */
+.event-card{display:flex;align-items:center;gap:.8rem;margin-top:1rem;background:var(--mob-panel);border:1px solid var(--mob-border);border-radius:var(--mob-radius);padding:.9rem 1rem;}
+.event-card .event-ico{flex:0 0 40px;width:40px;height:40px;border-radius:50%;border:2px solid var(--mob-accent);color:var(--mob-accent);display:grid;place-items:center;font-weight:700;}
+.event-card p{margin:.15rem 0 0;color:var(--mob-muted);}
+.event-card strong{color:var(--mob-accent);}
+
+/* --- Dolna nawigacja (telefon) --- */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--mob-panel);border-top:1px solid var(--mob-border);}
+.bottom-nav a{flex:1;min-width:0;text-align:center;padding:.65rem .15rem calc(.65rem + env(safe-area-inset-bottom));color:var(--mob-muted);text-decoration:none;font-size:.82rem;}
+.bottom-nav a[aria-current="page"]{color:var(--mob-accent);font-weight:700;}
+
+/* --- Telefon poziomo: obraz zachowuje proporcje, oś czasu pod obrazem --- */
+@media (orientation:landscape) and (max-height:500px){
+  .app-layout{grid-template-columns:minmax(0,1fr);}
+  .cam-frame{aspect-ratio:16/9;max-height:62vh;margin:0 auto;width:100%;}
+  .timeline{margin-top:1rem;}
+  .app-menu{display:none;}
+  .bottom-nav{display:flex;}
+  body.app.has-bottom-nav{padding-bottom:72px;}
+}
+
+/* --- Ostrzeżenie: to podgląd WWW, nie gotowa aplikacja --- */
+.app-note{background:var(--mob-card);border:1px solid var(--mob-border);border-left:4px solid var(--mob-accent);border-radius:10px;padding:.8rem 1rem;margin:1rem auto;max-width:1200px;}
+.app-foot{max-width:1200px;margin:0 auto;padding:0 1rem 1rem;color:var(--mob-muted);font-size:.9rem;}
+.app-foot a{color:var(--mob-accent);}
+
+/* --- Profil w nagłówku podstron mobilnych --- */
+.app-profile-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-left:auto;}
+.app-profile-bar .who{color:var(--mob-muted);font-size:.9rem;}
