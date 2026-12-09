@@ -263,3 +263,7 @@ img,svg,video{max-width:100%;height:auto}
 .camera-example-option[aria-pressed="true"],.camera-example-option:hover{border-color:var(--accent)}
 .camera-example-option:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(min-width:1025px){.example-camera-grid .example-camera-photo{aspect-ratio:3/2}}
+
+/* Shared phone navigation also applies to the public information pages. */
+@media (max-width:600px){.has-bottom-nav .screen{scroll-margin-top:170px}}
+@media (max-width:360px){.has-bottom-nav .actions .btn{min-width:0;flex:0 1 auto;padding:.45rem .5rem;font-size:.78rem}}
