@@ -1,9 +1,36 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#15191d"><title>Konto i dokumenty · Home Security</title>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#15191d"><title>Mój profil · Home Security</title>
 <link rel="stylesheet" href="./assets/css/style.css?v=navi-20261209"><link rel="icon" type="image/svg+xml" href="./assets/img/favicon-dyzur-55.svg"></head>
 <body id="gora" class="has-bottom-nav"><header class="top"><div class="shell bar">
 <a class="brand" href="./" aria-label="Home Security, strona główna"><img class="brand-mark" src="./assets/img/logo-dyzur-55.svg" alt="" width="34" height="37"> <span>HOME SECURITY</span></a>
 <nav class="mainnav" aria-label="Nawigacja główna"><a href="../aplikacja-komputerowa/panel.html">Panel</a><a href="./kamery.html">Kamery</a><a href="./nagrania.html">Nagrania</a><a href="./konto.html" aria-current="page">Konto</a></nav><nav class="actions" aria-label="Kontakt i konto klienta"><a class="btn contact" href="./kontakt.html">Kontakt</a><a class="btn" href="./logowanie.html">Zaloguj się</a><a class="btn primary" href="./rejestracja.html">Zarejestruj się</a></nav></div></header>
-<main class="shell"><section class="standalone note legal" id="dostep" tabindex="-1" aria-labelledby="dostep-title"><small>Home Security / Funkcje</small><h1 id="dostep-title">Konto i dokumenty</h1><p>W panelu konta będą ustawienia, informacje o udzielonym dostępie, dokumenty i pomoc. Obsługa kont nie jest jeszcze uruchomiona.</p><a class="btn" href="./">Wróć na stronę główną</a></section></main>
+<main class="shell"><section class="standalone note legal" id="profil" tabindex="-1" aria-labelledby="profil-title"><small>Home Security / Konto</small><h1 id="profil-title">Mój profil</h1>
+<p>To podgląd ekranu profilu. Obsługa kont nie jest jeszcze uruchomiona — zmiana zdjęcia działa tylko w tej przeglądarce i wymaga osobnej integracji z kontem.</p>
+<div class="profil-photo">
+<div class="profil-preview" id="avatarPreview" hidden><p class="profil-status">Podgląd nowego zdjęcia</p><img id="avatarPreviewImg" alt="Podgląd nowego zdjęcia profilowego"></div>
+<div class="profil-head">
+<button class="profil-avatar" id="avatarBtn" type="button" aria-label="Zmień zdjęcie profilowe" title="Kliknij, aby zmienić zdjęcie"><span id="avatarInitials" aria-hidden="true">DS</span><img id="avatarImg" alt="" hidden></button>
+<div><h2>Dominik Solorz</h2><p class="profil-status" id="avatarStatus" role="status">Zdjęcie profilowe — kliknij awatar albo „Zmień zdjęcie”.</p><p class="profil-status" id="avatarPlaceholderNote">Brak zdjęcia — w kole pokazywane są inicjały DS.</p></div>
+<input id="avatarInput" type="file" accept="image/*" hidden>
+</div>
+<div class="profil-actions">
+<button class="btn primary" id="avatarChangeBtn" type="button">Zmień zdjęcie</button>
+<button class="btn" id="avatarSaveBtn" type="button" disabled>Zapisz zmiany</button>
+<button class="btn" id="avatarRemoveBtn" type="button">Usuń zdjęcie</button>
+</div>
+</div>
+<form class="profil-fields" id="profilForm" data-hs-public-example>
+<label>Imię i nazwisko<input name="name" value="Dominik Solorz" autocomplete="name"></label>
+<label>Adres e-mail<input name="email" type="email" placeholder="np. nazwa@domena.pl" autocomplete="email"></label>
+<label>Telefon (opcjonalny)<input name="phone" type="tel" placeholder="np. +48 600 100 200" autocomplete="tel"></label>
+<p class="profil-status">Dane powyżej to przykład — formularz niczego nie wysyła, bo obsługa kont nie jest jeszcze uruchomiona.</p>
+</form>
+<div class="profil-sections">
+<article class="profil-card"><h2>Profil i dane</h2><p>Imię, nazwisko, zdjęcie i dane kontaktowe.</p><a class="btn" href="./rodo-klient.html">Dane klienta</a></article>
+<article class="profil-card"><h2>Logowanie i zabezpieczenia</h2><p>Hasło, logowanie i odzyskiwanie dostępu.</p><a class="btn" href="./logowanie.html">Zaloguj się</a></article>
+<article class="profil-card"><h2>Dokumenty i RODO</h2><p>Regulamin, zasady ochrony danych i zgody.</p><a class="btn" href="./rodo.html">Polityka RODO</a></article>
+</div>
+<div class="profil-actions"><a class="btn" href="./logowanie.html">Wyloguj się</a><a class="btn primary" href="./">Strona główna</a></div>
+</section></main>
 <footer class="site-footer"><div class="shell">
 <div class="support-strip"><div><p class="support-label">Kontakt i pomoc</p><h2>Potrzebujesz pomocy?</h2><p>Zapytaj o instalację, obsługę kamer lub dostęp do konta.</p></div><a class="btn primary" href="./kontakt.html">Przejdź do kontaktu <span aria-hidden="true">&nbsp;↗</span></a></div>
 <nav class="footer-grid" aria-label="Nawigacja w stopce">
@@ -12,4 +39,4 @@
 <div><h3>Dokumenty</h3><ul><li><a href="./rodo.html">Polityka RODO</a></li><li><a href="./cookies.html">Polityka cookies</a></li><li><a href="./regulamin.html">Regulamin</a></li></ul></div>
 <div><h3>Kontakt i pomoc</h3><ul><li><a href="./kontakt.html">Formularz kontaktowy</a></li><li><a href="./pytania.html">Najczęstsze pytania</a></li><li><a href="./logowanie.html">Zaloguj się</a></li><li><a href="./rejestracja.html">Zarejestruj się</a></li></ul></div>
 </nav><div class="footer-bottom"><span>© 2026 Home Security</span><a href="./">Strona główna ↑</a></div>
-</div></footer><nav class="bottom-nav" aria-label="Nawigacja dolna — telefon"><a href="../aplikacja-komputerowa/panel.html">Panel</a><a href="./kamery.html">Kamery</a><a href="./nagrania.html">Nagrania i zdarzenia</a><a href="./konto.html" aria-current="page">Konto</a></nav></body></html>
+</div></footer><nav class="bottom-nav" aria-label="Nawigacja dolna — telefon"><a href="../aplikacja-komputerowa/panel.html">Panel</a><a href="./kamery.html">Kamery</a><a href="./nagrania.html">Nagrania i zdarzenia</a><a href="./konto.html" aria-current="page">Konto</a></nav><script defer src="./assets/js/profil.js"></script></body></html>
