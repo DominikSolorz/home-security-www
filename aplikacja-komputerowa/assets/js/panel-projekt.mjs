@@ -16,7 +16,7 @@ function init(){
  const $=id=>document.getElementById(id);
  const app=$('app'),stage=$('camera-stage'),video=$('local-video'),sample=$('sample');
  const buttons={start:$('start'),stop:$('stop'),restart:$('restart')};
- const views=['pulpit','narzedzia','harmonogram','ustawienia-kamery'];
+ const views=['pulpit','narzedzia','harmonogram','ustawienia-kamery','profil'];
  const keys={'camera':'schedule-camera','repeat':'repeat','startDate':'start-date','startTime':'start-time','endDate':'end-date','endTime':'end-time','zone':'zone'};
  const key='hs.public-panel.schedule.v1';let stream=null,busy=false,active='pulpit',saved=null,theater=false,enteredFullscreen=false,settingsReturn='pulpit';
  function route(name,update=true,focus=true){
@@ -96,7 +96,7 @@ function init(){
  $('full-camera').addEventListener('click',async()=>{setTheater(true);enteredFullscreen=!document.fullscreenElement&&await fullscreen();});
  $('exit-theater').addEventListener('click',async()=>{setTheater(false);if(enteredFullscreen&&document.fullscreenElement)await document.exitFullscreen();enteredFullscreen=false;stage.focus();});
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){setTheater(false);enteredFullscreen=false;}$('full-app').textContent=document.fullscreenElement?'⛶ Tryb okna':'⛶ Pełny ekran programu';});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!ctxMenu.hidden){closeCtx();return;}if(active==='ustawienia-kamery'){camClose();return;}if(active==='harmonogram')route('narzedzia');else if(active==='narzedzia')route('pulpit');else if(theater)setTheater(false);}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!ctxMenu.hidden){closeCtx();return;}if(active==='ustawienia-kamery'){camClose();return;}if(active==='harmonogram')route('narzedzia');else if(active==='narzedzia')route('pulpit');else if(active==='profil')route('pulpit');else if(theater)setTheater(false);}});
  const values=()=>Object.fromEntries(Object.entries(keys).map(([name,id])=>[name,$(id).value]));
  const fmt=d=>d.split('-').reverse().join('.');
  const labelCamera=v=>v==='lokalna'?'Kamera lokalna':'Wejście';
@@ -183,5 +183,62 @@ function init(){
   if(!wasDrag)exitCurrent();
  });
  window.addEventListener('resize',()=>{if(!dragExit.hidden)dragPlace();});
+ /* --- Mój profil: zdjęcie w kole awatara --- */
+ /* Imię i nazwisko nie są wpisane na sztywno: biorą się z konta użytkownika
+    (tu: z tej przeglądarki), a inicjały w kole z wpisanego imienia i nazwiska.
+    Bez imienia pokazywany jest neutralny znak „?”. Zdjęcie w kole wypełnia
+    całe koło (przycięte do koła); podgląd nowego zdjęcia jest powyżej koła.
+    Wszystko zapisuje się tylko lokalnie — wymaga osobnej integracji z kontem. */
+ const pcAvatarKey='hs-profil-avatar', pcNameKey='hs-profil-name';
+ const pcAvatarBtn=$('pcAvatarBtn'), pcAvatarImg=$('pcAvatarImg'), pcAvatarInitials=$('pcAvatarInitials'),
+  pcAvatarPreview=$('pcAvatarPreview'), pcAvatarPreviewImg=$('pcAvatarPreviewImg'),
+  pcAvatarInput=$('pcAvatarInput'), pcAvatarChangeBtn=$('pcAvatarChangeBtn'),
+  pcAvatarRemoveBtn=$('pcAvatarRemoveBtn'), pcAvatarSaveBtn=$('pcAvatarSaveBtn'),
+  pcAvatarStatus=$('pcAvatarStatus'), pcAvatarNote=$('pcAvatarPlaceholderNote'),
+  pcNameInput=$('pcProfileName'), pcNameHeading=$('pcProfileNameHeading');
+ let pcPending=null, pcHasPending=false, pcHasPendingName=false;
+ function pcInitialsFromName(name){const parts=String(name||'').trim().split(/\s+/).filter(Boolean);if(!parts.length)return '?';return (parts[0].charAt(0)+(parts[1]?parts[1].charAt(0):'')).toUpperCase();}
+ function pcUpdateNameUI(){const name=pcNameInput?pcNameInput.value.trim():'';if(pcNameHeading)pcNameHeading.textContent=name||'Użytkownik';if(pcAvatarInitials)pcAvatarInitials.textContent=pcInitialsFromName(name);}
+ function pcShowPhoto(url){pcAvatarImg.src=url;pcAvatarImg.hidden=false;pcAvatarInitials.hidden=true;if(pcAvatarNote)pcAvatarNote.hidden=true;}
+ function pcShowInitials(){pcAvatarImg.removeAttribute('src');pcAvatarImg.hidden=true;pcAvatarInitials.hidden=false;if(pcAvatarNote)pcAvatarNote.hidden=false;}
+ function pcShowPreview(url){if(!pcAvatarPreview||!pcAvatarPreviewImg)return;pcAvatarPreviewImg.src=url;pcAvatarPreview.hidden=false;}
+ function pcHidePreview(){if(!pcAvatarPreview||!pcAvatarPreviewImg)return;pcAvatarPreviewImg.removeAttribute('src');pcAvatarPreview.hidden=true;}
+ function pcSetStatus(text){if(pcAvatarStatus)pcAvatarStatus.textContent=text;}
+ function pcCropSquare(img){const side=Math.min(img.naturalWidth,img.naturalHeight);const sx=Math.floor((img.naturalWidth-side)/2);const sy=Math.floor((img.naturalHeight-side)/2);const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');x.drawImage(img,sx,sy,side,side,0,0,256,256);return c.toDataURL('image/jpeg',0.9);}
+ if(pcAvatarBtn){
+  pcAvatarImg.addEventListener('error',()=>pcShowInitials());
+  const pcOpenPicker=()=>pcAvatarInput.click();
+  pcAvatarBtn.addEventListener('click',pcOpenPicker);
+  if(pcAvatarChangeBtn)pcAvatarChangeBtn.addEventListener('click',pcOpenPicker);
+  pcAvatarInput.addEventListener('change',()=>{
+   const file=pcAvatarInput.files&&pcAvatarInput.files[0];pcAvatarInput.value='';
+   if(!file)return;
+   if(!file.type||file.type.indexOf('image/')!==0){pcSetStatus('Wybierz plik ze zdjęciem (np. JPG albo PNG).');return;}
+   if(file.size>5*1024*1024){pcSetStatus('Zdjęcie jest za duże — wybierz plik do 5 MB.');return;}
+   const reader=new FileReader();
+   reader.onload=()=>{const img=new Image();img.onload=()=>{pcPending=pcCropSquare(img);pcHasPending=true;pcShowPreview(pcPending);if(pcAvatarSaveBtn)pcAvatarSaveBtn.disabled=false;pcSetStatus('Podgląd nowego zdjęcia jest powyżej — kliknij „Zapisz zmiany”, aby je zachować.');};img.onerror=()=>pcSetStatus('Nie udało się wczytać tego zdjęcia — wybierz inny plik.');img.src=reader.result;};
+   reader.onerror=()=>pcSetStatus('Nie udało się wczytać tego zdjęcia — wybierz inny plik.');
+   reader.readAsDataURL(file);
+  });
+  if(pcAvatarRemoveBtn)pcAvatarRemoveBtn.addEventListener('click',()=>{pcPending=null;pcHasPending=true;pcHidePreview();if(pcAvatarSaveBtn)pcAvatarSaveBtn.disabled=false;pcSetStatus('Zdjęcie zostanie usunięte — wrócą inicjały. Kliknij „Zapisz zmiany”.');});
+  if(pcNameInput)pcNameInput.addEventListener('input',()=>{pcUpdateNameUI();pcHasPendingName=true;if(pcAvatarSaveBtn)pcAvatarSaveBtn.disabled=false;});
+  if(pcAvatarSaveBtn)pcAvatarSaveBtn.addEventListener('click',()=>{
+   if(!pcHasPending&&!pcHasPendingName)return;
+   try{
+    if(pcHasPending){if(pcPending){localStorage.setItem(pcAvatarKey,pcPending);pcShowPhoto(pcPending);}else{localStorage.setItem(pcAvatarKey,'');pcShowInitials();}}
+    if(pcHasPendingName&&pcNameInput)localStorage.setItem(pcNameKey,pcNameInput.value.trim());
+    pcSetStatus('Zapisano — zmiany są zapisane tylko w tej przeglądarce. Zapis na koncie wymaga osobnej integracji.');
+   }catch{pcSetStatus('Nie udało się zapisać zmian w tej przeglądarce — spróbuj mniejszy plik.');return;}
+   pcHidePreview();pcHasPending=false;pcHasPendingName=false;pcAvatarSaveBtn.disabled=true;
+  });
+  try{const n=localStorage.getItem(pcNameKey);if(n&&pcNameInput)pcNameInput.value=n;}catch{}
+  pcUpdateNameUI();
+  try{
+   const a=localStorage.getItem(pcAvatarKey);
+   if(a)pcShowPhoto(a);
+   else if(a==='')pcShowInitials();
+   else{pcAvatarInitials.hidden=true;if(pcAvatarNote)pcAvatarNote.hidden=true;}
+  }catch{pcAvatarInitials.hidden=true;if(pcAvatarNote)pcAvatarNote.hidden=true;}
+ }
 summary();route(location.hash.slice(1),false,false);sync();
 }
