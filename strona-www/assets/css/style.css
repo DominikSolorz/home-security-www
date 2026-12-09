@@ -267,3 +267,22 @@ img,svg,video{max-width:100%;height:auto}
 /* Shared phone navigation also applies to the public information pages. */
 @media (max-width:600px){.has-bottom-nav .screen{scroll-margin-top:170px}}
 @media (max-width:360px){.has-bottom-nav .actions .btn{min-width:0;flex:0 1 auto;padding:.45rem .5rem;font-size:.78rem}}
+
+/* --- Mój profil: zmiana zdjęcia (awatar) --- */
+.profil-photo{display:grid;gap:.8rem}
+.profil-preview img{display:block;width:100%;max-width:240px;aspect-ratio:1/1;object-fit:cover;border:2px solid var(--accent);border-radius:12px}
+.profil-head{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.profil-avatar{width:120px;height:120px;border-radius:50%;border:3px solid var(--accent);background:var(--card);color:var(--accent);font-size:2.2rem;font-weight:800;display:grid;place-items:center;cursor:pointer;padding:0;overflow:hidden;flex:0 0 auto}
+.profil-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.profil-avatar:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.profil-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.profil-status{color:var(--muted);font-size:.9rem}
+.profil-fields{display:grid;gap:.6rem;margin-top:1rem}
+.profil-fields label{display:grid;gap:.25rem;font-weight:700}
+.profil-fields input{background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:.6rem .7rem;font:inherit}
+.profil-fields input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.profil-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1rem}
+.profil-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.profil-card h2{font-size:1rem;margin:0 0 .4rem}
+.profil-card p{color:var(--muted);margin:0 0 .6rem}
+@media(max-width:600px){.profil-sections{grid-template-columns:1fr}.profil-avatar{width:96px;height:96px;font-size:1.8rem}}
