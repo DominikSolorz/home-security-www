@@ -3,7 +3,7 @@
 <body><a class="skip" href="#tresc">Przejdź do treści</a>
 <div class="app" id="app">
 <header class="top"><a class="brand" href="../" aria-label="Home Security, strona główna">
-<img src="../strona-www/assets/img/logo-dyzur-55.svg" width="32" height="35" alt=""><span>HOME SECURITY<small>MONITORING / PANEL</small></span></a><div class="top-actions"><button type="button" id="full-app">⛶ Pełny ekran programu</button><a class="button" href="../strona-www/logowanie.html">Moje konto</a><a class="button logout" href="../strona-www/logowanie.html" title="Wróć do ekranu logowania">Wyloguj się</a></div></header>
+<img src="../strona-www/assets/img/logo-dyzur-55.svg" width="32" height="35" alt=""><span>HOME SECURITY<small>MONITORING / PANEL</small></span></a><div class="top-actions"><button type="button" id="full-app">⛶ Pełny ekran programu</button><button type="button" class="button" data-view-target="profil">Moje konto</button><a class="button logout" href="../strona-www/logowanie.html" title="Wróć do ekranu logowania">Wyloguj się</a></div></header>
 <main id="tresc">
 <section id="view-pulpit" class="view dashboard" aria-labelledby="heading-pulpit">
 <aside class="sidebar"><span>Główny widok</span><button type="button" aria-current="page" data-view-target="pulpit"><span aria-hidden="true">⌂</span> Pulpit</button></aside>
@@ -70,6 +70,34 @@
 </div><p class="notice" id="cam-net-status">Diagnostyka: połączenie przykładowe — brak prawdziwej kamery.</p><button type="button" id="cam-diag">Sprawdź połączenie</button></div>
 </div>
 <div class="cam-actions"><span id="cam-save-status" role="status"></span><button type="button" id="cam-undo">↩ Cofnij zmianę</button><button type="button" id="cam-reset">↻ Przywróć domyślne</button><button type="button" class="accent" id="cam-save">✓ Zapisz zmiany</button></div>
+</section>
+<section id="view-profil" class="view workspace" aria-labelledby="heading-profil" hidden>
+<div class="title-row"><div><h1 id="heading-profil" tabindex="-1">Mój profil</h1><p>Zarządzaj swoimi danymi i ustawieniami konta. Profil przykładowy — obsługa kont nie jest jeszcze uruchomiona.</p></div><button type="button" data-view-target="pulpit">← Wróć do pulpitu</button></div>
+<div class="profil-photo">
+<div class="profil-preview" id="pcAvatarPreview" hidden><p class="notice">Podgląd nowego zdjęcia</p><img id="pcAvatarPreviewImg" alt="Podgląd nowego zdjęcia profilowego"></div>
+<div class="profil-head">
+<button class="profil-avatar" id="pcAvatarBtn" type="button" aria-label="Zmień zdjęcie profilowe" title="Kliknij, aby zmienić zdjęcie"><span id="pcAvatarInitials" aria-hidden="true" hidden>?</span><img id="pcAvatarImg" src="./assets/img/awatar.jpg" alt="Zdjęcie profilowe"></button>
+<div><h2 id="pcProfileNameHeading">Użytkownik</h2><p class="notice" id="pcAvatarStatus" role="status">Zdjęcie profilowe — kliknij awatar albo „Zmień zdjęcie”.</p><p class="notice" id="pcAvatarPlaceholderNote" hidden>Brak zdjęcia — w kole pokazywane są inicjały z imienia i nazwiska.</p></div>
+<input id="pcAvatarInput" type="file" accept="image/*" hidden>
+</div>
+<div class="profil-actions">
+<button class="accent" id="pcAvatarChangeBtn" type="button">Zmień zdjęcie</button>
+<button id="pcAvatarSaveBtn" type="button" disabled>Zapisz zmiany</button>
+<button id="pcAvatarRemoveBtn" type="button">Usuń zdjęcie</button>
+</div>
+</div>
+<div class="fields profil-fields">
+<label>Imię i nazwisko<input id="pcProfileName" type="text" placeholder="np. Jan Kowalski" autocomplete="name"></label>
+<label>Adres e-mail<input type="email" placeholder="np. nazwa@domena.pl" autocomplete="email"></label>
+<label>Telefon (opcjonalny)<input type="tel" placeholder="np. +48 600 100 200" autocomplete="tel"></label>
+</div>
+<p class="notice">Dane powyżej to przykład — formularz niczego nie wysyła, bo obsługa kont nie jest jeszcze uruchomiona. Imię i nazwisko możesz zmienić — inicjały w kole biorą się z wpisanego imienia i nazwiska.</p>
+<div class="tile-grid profil-sections">
+<a class="tile" href="../strona-www/rodo-klient.html"><span class="tile-icon" aria-hidden="true">▣</span><strong>Profil i dane</strong><span>Imię, nazwisko, zdjęcie i dane kontaktowe.</span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="tile" href="../strona-www/logowanie.html"><span class="tile-icon" aria-hidden="true">♙</span><strong>Logowanie i zabezpieczenia</strong><span>Hasło, logowanie i odzyskiwanie dostępu.</span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="tile" href="../strona-www/rodo.html"><span class="tile-icon" aria-hidden="true">≡</span><strong>Dokumenty i RODO</strong><span>Regulamin, zasady ochrony danych i zgody.</span><span class="tile-arrow" aria-hidden="true">→</span></a>
+</div>
+<div class="cam-actions"><a class="button logout" href="../strona-www/logowanie.html">Wyloguj się</a><a class="button accent" href="../">Strona główna</a></div>
 </section>
 <section id="view-harmonogram" class="view workspace" aria-labelledby="heading-harmonogram" hidden>
 <div class="title-row"><div><h1 id="heading-harmonogram" tabindex="-1">Harmonogram nagrywania</h1><p>Wybierz datę i godziny, a potem zapisz plan na tym urządzeniu.</p></div><button type="button" data-view-target="narzedzia">← Wróć do narzędzi</button></div>
