@@ -3,3 +3,21 @@
 .hs-help-toggle{font:800 .9rem/1 system-ui;display:inline-grid;place-items:center;width:1.55rem;height:1.55rem;background:var(--bg);color:var(--accent);border:1px solid var(--accent);border-radius:50%;cursor:pointer;padding:0;vertical-align:middle}.hs-help-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}.hs-rules-pop{display:grid;gap:.45rem;margin-top:.4rem;padding:.55rem .65rem;background:var(--bg);border:1px solid var(--line);border-radius:3px}.hs-rules-pop[hidden]{display:none}
 .hs-meter-rule{display:grid;grid-template-columns:1.05rem minmax(0,1fr);align-items:start;gap:.45rem}.hs-meter-rule [data-hs-rule-symbol]{font-weight:900}
 .hs-privacy-card{min-width:0;margin:0;padding:.75rem 1rem .85rem;border:1px solid var(--line);border-radius:3px;background:var(--bg)}.hs-privacy-card legend{padding:0 .35rem;font-weight:750;color:var(--ink)}.hs-privacy-card p{margin:0 0 .65rem;font-size:.94rem}.hs-privacy-card .hs-privacy-note{margin:.65rem 0 0;font-size:.87rem;color:var(--muted)}.hs-privacy-card a{color:var(--accent);text-underline-offset:.18em}
+
+/* === Responsywny wygląd formularzy: telefon / tablet / komputer === */
+.hs-form input,.hs-field input{font-size:1rem}
+/* --- Tablet (561–1024px): formularz węższy, dwie kolumny tylko gdy jest miejsce --- */
+@media(min-width:561px) and (max-width:1024px){
+  .hs-form{max-width:38rem}
+  .hs-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hs-rules-pop{position:static}
+}
+/* --- Telefon (do 560px): jedna kolumna, pełna szerokość przycisków --- */
+@media(max-width:560px){
+  .hs-form{max-width:100%}
+  .hs-form-grid{grid-template-columns:1fr}
+  .hs-kit .btn{width:100%}
+  .hs-hint{max-width:100%}
+  .hs-rules-pop{max-width:100%}
+  .hs-privacy-card{padding:.65rem .8rem}
+}

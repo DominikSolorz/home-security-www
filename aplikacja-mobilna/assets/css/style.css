@@ -1,3 +1,6 @@
+/* Aplikacja mobilna — style oparte na strona-www/assets/css/style.css
+   (aktualny style.css z brancha porzadek-repo, z sekcjami mobilnymi do 600px),
+   plus dodatkowe reguly dotykowe na dole pliku. */
 
 :root{color-scheme:dark;--bg:#282923;--panel:#323329;--ink:#e7e6d9;--muted:#b5b7a4;--accent:#c0c3a0;--line:#515444;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}.shell{width:min(1100px,calc(100% - 3rem));margin-inline:auto}a{color:inherit}a:focus-visible{outline:2px solid #fff;outline-offset:4px}svg{display:block;width:100%;height:auto}.overline,small,.foot{font:650 .7rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
@@ -16,3 +19,89 @@
 .rodo-hero{display:grid;grid-template-columns:1fr .85fr;align-items:center;gap:1rem;margin-bottom:1.05rem}.rodo-hero h2{font-size:clamp(1.65rem,4vw,2.4rem)}.rodo-art{width:100%;height:auto}.rodo-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0 1.15rem}.rodo-tabs a{display:flex;min-height:40px;padding:.44rem .64rem;align-items:center;border:1px solid var(--line);border-radius:3px;text-decoration:none;font-size:.82rem;color:var(--ink)}.rodo-tabs a:hover{border-color:var(--accent)}.rodo-tabs [aria-current=page]{background:var(--accent);border-color:var(--accent);color:#23241d}@media(max-width:600px){.rodo-hero{grid-template-columns:1fr}.rodo-art{max-width:350px}}
 
 .standalone.note{display:block}.standalone.contact-section{display:grid}.standalone h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.13;margin:.3rem 0 .65rem;letter-spacing:-.04em}.home-about{border-top:1px solid var(--line);padding:1rem 0 .5rem}.home-about h2{margin:.25rem 0 .4rem}.home-about p{color:var(--muted);max-width:57ch;margin:.2rem 0 .6rem}.home-about a,.panel-topics a{color:var(--accent);text-underline-offset:.16em}.panel-topics{margin:.7rem 0 0;padding-left:1.15rem}.panel-topics li{padding:.25rem 0}
+
+/* === Responsywny wygląd: telefon / tablet / komputer === */
+/* Wspólne: brak poziomego przewijania, obrazki nigdy nie wychodzą poza ekran */
+html,body{overflow-x:hidden}
+img,svg,video{max-width:100%;height:auto}
+.btn,.contact-form input,.contact-form select,.contact-form textarea{min-height:44px}
+
+/* --- Komputer (powyżej 1024px): pełny układ --- */
+@media(min-width:1025px){
+  .shell{width:min(1100px,calc(100% - 3rem))}
+  .features{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .footer-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .contact-section{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}
+  .data-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rodo-hero{grid-template-columns:1fr .85fr}
+}
+/* --- Duży ekran (powyżej 1440px): nieco szersza treść, bez rozjeżdżania --- */
+@media(min-width:1440px){
+  .shell{width:min(1200px,calc(100% - 4rem))}
+  .hero h1{font-size:4.7rem}
+}
+
+/* --- Tablet (601–1024px): dwie kolumny, nawigacja w jednym rzędzie --- */
+@media(min-width:601px) and (max-width:1024px){
+  .shell{width:calc(100% - 2.5rem)}
+  .bar{grid-template-columns:auto 1fr auto;min-height:70px}
+  .brand{grid-column:1;justify-self:start}
+  .actions{grid-column:3}
+  .hero{min-height:360px;padding:2.4rem 0}
+  .hero .visual{width:60%;opacity:.45}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+  .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact-section{grid-template-columns:1fr;gap:1.4rem}
+  .contact-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .support-strip{flex-wrap:wrap}
+  .data-overview{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rodo-hero{grid-template-columns:1fr .7fr}
+  .legal{max-width:720px}
+}
+
+/* --- Telefon (do 600px): jedna kolumna, duże przyciski, czytelny tekst --- */
+@media(max-width:600px){
+  .shell{width:calc(100% - 1.75rem)}
+  .top{position:sticky;top:0}
+  .bar{grid-template-columns:1fr;gap:.55rem;padding:.7rem 0;min-height:0}
+  .brand{grid-column:1;justify-self:center;font-size:.9rem}
+  .actions{grid-column:1;justify-self:center;flex-wrap:wrap;justify-content:center;gap:.4rem}
+  .actions .btn{flex:1 1 auto;min-width:44%;font-size:.82rem}
+  .hero{min-height:0;padding:1.8rem 0 1.2rem}
+  .hero .visual{position:static;width:100%;margin-top:1rem;opacity:.55}
+  .hero::after{display:none}
+  .hero h1{font-size:clamp(2rem,9vw,2.8rem);line-height:1.08}
+  .intro{max-width:100%}
+  .features{grid-template-columns:1fr}
+  .card{padding:.9rem}
+  .contact-section{grid-template-columns:1fr;padding:1rem;gap:1.1rem}
+  .contact-row{grid-template-columns:1fr}
+  .contact-form input,.contact-form select,.contact-form textarea{font-size:1rem}
+  .support-strip{flex-direction:column;align-items:flex-start}
+  .support-strip .btn{width:100%}
+  .footer-grid{grid-template-columns:1fr;gap:.9rem;padding:1.2rem 0}
+  .footer-bottom{flex-wrap:wrap;gap:.4rem}
+  .data-overview{grid-template-columns:1fr}
+  .rodo-hero{grid-template-columns:1fr}
+  .rodo-tabs a{flex:1 1 45%;justify-content:center;text-align:center}
+  .legal{padding:1rem}
+  .note{padding:1rem}
+  .screen{scroll-margin-top:130px}
+}
+/* --- Bardzo mały telefon (do 360px) --- */
+@media(max-width:360px){
+  .shell{width:calc(100% - 1.25rem)}
+  .actions .btn{min-width:100%}
+  .hero h1{font-size:1.9rem}
+  .rodo-tabs a{flex:1 1 100%}
+}
+
+/* --- Aplikacja mobilna: dodatkowe reguly dotykowe (telefon do 600px) --- */
+.mobile-note{background:#282923;color:#fff;font-size:.85rem;padding:.5rem .9rem;text-align:center}
+.mobile-note a{color:#fff}
+@media(max-width:600px){
+  .mobile-note{position:sticky;top:0;z-index:50}
+  .btn,.top a{min-height:44px}
+  main{padding-bottom:4rem}
+}
