@@ -11,7 +11,43 @@
 <label for="kontakt-temat">Kategoria i temat <span aria-hidden="true">*</span><select id="kontakt-temat" aria-describedby="kontakt-kategorie" required><option value="" selected disabled>Wybierz temat zgłoszenia</option><optgroup label="Zdarzenia i alerty"><option>Brak powiadomienia o zdarzeniu</option><option>Fałszywy alarm lub zbyt wiele powiadomień</option><option>Zdarzenie nie pojawia się w historii</option><option>Ruch nie jest wykrywany</option></optgroup><optgroup label="Kamery i podgląd"><option>Brak obrazu lub kamera jest offline</option><option>Obraz się zacina albo jest opóźniony</option><option>Problem z dźwiękiem</option><option>Dodanie lub połączenie kamery</option></optgroup><optgroup label="Nagrania i historia"><option>Brakuje nagrania</option><option>Nagranie się nie odtwarza</option><option>Data lub godzina nagrania jest nieprawidłowa</option><option>Pobranie lub usunięcie nagrania</option></optgroup><optgroup label="Instalacja i aktualizacje"><option>Pierwsza instalacja</option><option>Problem z aktualizacją</option><option>Konfiguracja telefonu lub komputera</option></optgroup><optgroup label="Konto i dostęp"><option>Logowanie lub reset hasła</option><option>Udostępnienie albo odebranie dostępu</option><option>Zmiana danych lub usunięcie konta</option></optgroup><optgroup label="Zakup i rozliczenia"><option>Dobór kamery lub pytanie o ofertę</option><option>Płatność lub faktura</option><option>Reklamacja</option></optgroup><optgroup label="Inne sprawy"><option>Prywatność i dane</option><option>Propozycja nowej funkcji</option><option>Inny temat</option></optgroup></select><small class="topic-hint" id="kontakt-kategorie">M.in. zdarzenia i alerty, kamery, nagrania, instalacja oraz konto.</small></label>
 </div>
 <label for="kontakt-tresc">Wiadomość <span aria-hidden="true">*</span><textarea id="kontakt-tresc" rows="4" placeholder="Napisz, w czym możemy pomóc…" maxlength="2000" required></textarea></label>
-<div class="contact-actions"><button class="btn primary" type="submit" disabled>Wyślij wiadomość</button><p id="kontakt-tryb">Wysyłka formularza nie jest jeszcze dostępna — wymaga osobnej integracji. Napisz bezpośrednio: <a href="mailto:goldservicepoland@gmail.com">goldservicepoland@gmail.com</a>.</p></div>
+<div class="contact-actions">
+<button id="kontakt-przygotuj" class="btn primary" type="submit" hidden>Otwórz szkic w poczcie</button>
+<button id="kontakt-kopiuj" class="btn" type="button" hidden>Skopiuj treść</button>
+<p id="kontakt-tryb">Strona nie wysyła ani nie zapisuje formularza. Wyślesz wiadomość z własnej poczty. Bez formularza napisz na <a href="mailto:goldservicepoland@gmail.com">goldservicepoland@gmail.com</a>.</p>
+<p id="kontakt-status" role="status"></p></div>
 </form>
 </section></main>
-<footer class="site-footer hs-route-footer"><div class="shell"><nav class="footer-grid" aria-label="Nawigacja w stopce"><div><h3>Home Security</h3><ul><li><a href="/strona-www/">Strona główna</a></li><li><a href="/strona-www/o-home-security.html">O Home Security</a></li><li><a href="/aplikacja-komputerowa/">Program Windows</a></li><li><a href="https://konto.linktalk.cloud/profil">Moje konto</a></li></ul></div><div><h3>Funkcje</h3><ul><li><a href="/strona-www/kamery.html">Kamery</a></li><li><a href="/strona-www/nagrania.html">Nagrania i zdarzenia</a></li><li><a href="/aplikacja-komputerowa/panel.html">Opis panelu Windows</a></li><li><a href="/aplikacja-mobilna/">Przykład na telefonie</a></li></ul></div><div><h3>Dokumenty</h3><ul><li><a href="/strona-www/rodo.html">Zasady monitoringu</a></li><li><a href="/strona-www/rodo-klient.html">RODO konta</a></li><li><a href="/strona-www/rodo-zaproszenie.html">Dane osób zaproszonych</a></li><li><a href="/strona-www/rodo-obsluga.html">Dane przy kontakcie</a></li><li><a href="/strona-www/cookies.html">Pliki cookies</a></li><li><a href="/strona-www/regulamin.html">Regulamin (w przygotowaniu)</a></li></ul></div><div><h3>Kontakt i pomoc</h3><ul><li><a href="/strona-www/mapa-strony.html">Mapa strony</a></li><li><a href="/strona-www/instrukcje.html">Instrukcje</a></li><li><a href="/strona-www/pytania.html">Najczęstsze pytania</a></li><li><a href="/strona-www/kontakt.html" aria-current="page">Kontakt</a></li></ul></div></nav><div class="footer-bottom"><span>© 2026 Home Security</span><a href="/strona-www/mapa-strony.html">Mapa strony</a></div></div></footer><nav class="bottom-nav hs-route-bottom" aria-label="Skróty na telefonie"><a href="/aplikacja-komputerowa/">Windows</a><a href="/strona-www/kamery.html">Kamery</a><a href="/strona-www/nagrania.html">Nagrania</a><a href="https://konto.linktalk.cloud/profil">Konto</a></nav></body></html>
+<footer class="site-footer hs-route-footer"><div class="shell"><nav class="footer-grid" aria-label="Nawigacja w stopce"><div><h3>Home Security</h3><ul><li><a href="/strona-www/">Strona główna</a></li><li><a href="/strona-www/o-home-security.html">O Home Security</a></li><li><a href="/aplikacja-komputerowa/">Program Windows</a></li><li><a href="https://konto.linktalk.cloud/profil">Moje konto</a></li></ul></div><div><h3>Funkcje</h3><ul><li><a href="/strona-www/kamery.html">Kamery</a></li><li><a href="/strona-www/nagrania.html">Nagrania i zdarzenia</a></li><li><a href="/aplikacja-komputerowa/panel.html">Opis panelu Windows</a></li><li><a href="/aplikacja-mobilna/">Przykład na telefonie</a></li></ul></div><div><h3>Dokumenty</h3><ul><li><a href="/strona-www/rodo.html">Zasady monitoringu</a></li><li><a href="/strona-www/rodo-klient.html">RODO konta</a></li><li><a href="/strona-www/rodo-zaproszenie.html">Dane osób zaproszonych</a></li><li><a href="/strona-www/rodo-obsluga.html">Dane przy kontakcie</a></li><li><a href="/strona-www/cookies.html">Pliki cookies</a></li><li><a href="/strona-www/regulamin.html">Regulamin (w przygotowaniu)</a></li></ul></div><div><h3>Kontakt i pomoc</h3><ul><li><a href="/strona-www/mapa-strony.html">Mapa strony</a></li><li><a href="/strona-www/instrukcje.html">Instrukcje</a></li><li><a href="/strona-www/pytania.html">Najczęstsze pytania</a></li><li><a href="/strona-www/kontakt.html" aria-current="page">Kontakt</a></li></ul></div></nav><div class="footer-bottom"><span>© 2026 Home Security</span><a href="/strona-www/mapa-strony.html">Mapa strony</a></div></div></footer><nav class="bottom-nav hs-route-bottom" aria-label="Skróty na telefonie"><a href="/aplikacja-komputerowa/">Windows</a><a href="/strona-www/kamery.html">Kamery</a><a href="/strona-www/nagrania.html">Nagrania</a><a href="https://konto.linktalk.cloud/profil">Konto</a></nav><script>(()=>{'use strict';function compose(category,email,description){
+  const oneLine=value=>String(value).replace(/[\r\n]/g,' ').trim();
+  const subject='Home Security: '+oneLine(category);
+  const body='Kategoria: '+oneLine(category)+'\r\nAdres do odpowiedzi: '+oneLine(email)+'\r\n\r\n'+String(description).trim().replace(/\r?\n/g,'\r\n');
+  const draft='mailto:goldservicepoland@gmail.com?subject='+encodeURIComponent(subject);
+  const full=draft+'&body='+encodeURIComponent(body);
+  return {draft,full,body,subject};
+}
+const get=id=>document.getElementById(id);
+const form=get('kontakt-przygotuj').form, status=get('kontakt-status');
+const content=()=>compose(get('kontakt-temat').value,get('kontakt-email').value,get('kontakt-tresc').value);
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const message=content();
+  if(message.full.length>1800){
+    status.textContent='Wiadomość jest za długa do automatycznego wklejenia. Skopiuj treść, otwórz pocztę linkiem powyżej i wklej ją do wiadomości.';
+    return;
+  }
+  status.textContent='Jeśli poczta się nie otworzyła, skopiuj treść i użyj adresu powyżej.';
+  window.location.href=message.full;
+});
+get('kontakt-kopiuj').addEventListener('click',async()=>{
+  if(!form.reportValidity())return;
+  try{
+    const message=content();
+    await navigator.clipboard.writeText('Temat: '+message.subject+'\r\n\r\n'+message.body);
+    status.textContent='Skopiowano temat i treść. Wklej je do własnej wiadomości e-mail.';
+  }catch{status.textContent='Nie można skopiować automatycznie. Zaznacz treść ręcznie i otwórz pocztę.';}
+});
+get('kontakt-przygotuj').hidden=false;
+if(navigator.clipboard)get('kontakt-kopiuj').hidden=false;
+})();</script></body></html>
