@@ -36,3 +36,11 @@
 .hs-admin__links a{min-height:44px;background:#33231b;border:1px solid #795737;border-radius:.45rem;display:inline-flex;align-items:center;padding:.45rem .65rem;font-size:.87rem}
 @media(max-width:850px){.hs-admin__finish{grid-template-columns:1fr}}
 @media(max-width:630px){.hs-admin__cards{grid-template-columns:1fr}.hs-admin__cards article{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:.3rem .6rem}.hs-admin__cards h3{margin:auto 0}.hs-admin__cards p{grid-column:2}}
+
+/* The homepage has one footer for documents and support. */
+.hs-home-footer{scroll-margin-top:.75rem}
+.hs-home-footer .footer-grid ul{gap:.15rem}
+.hs-home-footer .footer-grid a{display:inline-flex;align-items:center;min-height:36px;padding-block:.22rem;line-height:1.35;text-underline-offset:.19em}
+.hs-home-footer :is(a,[id]){scroll-margin-top:1rem}
+.hs-home-footer__note{max-width:31ch;margin:.4rem 0 0;color:#c6bbb3;font-size:.81rem;line-height:1.48}
+@media(max-width:600px){.hs-home-footer .footer-grid a{min-height:44px}}
