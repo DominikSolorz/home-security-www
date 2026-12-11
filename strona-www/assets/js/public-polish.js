@@ -13,3 +13,31 @@
   addEventListener('hashchange',restore);
   restore();
 })();
+
+(() => {
+  const panel=document.querySelector('.camera-demo');
+  if(!panel)return;
+  const frame=panel.querySelector('.demo-image'), label=document.getElementById('demo-camera-name');
+  const index=frame?.querySelector('span'), group=panel.querySelector('.demo-views');
+  if(!frame||!label||!index||!group)return;
+  const buttons=[...group.querySelectorAll('button[data-demo-view]')];
+  const sample=new Map([
+    ['wejscie',['Wejście główne','wejście do domu','01']],
+    ['ogrod',['Ogród','ogród','02']],
+    ['garaz',['Garaż','podjazd przed garażem','03']],
+    ['salon',['Salon','salon','04']]
+  ]);
+  let flash=0;
+  group.hidden=false;
+  for(const button of buttons)button.addEventListener('click',()=>{
+    const chosen=button.dataset.demoView;
+    if(chosen===frame.dataset.view||!sample.has(chosen))return;
+    const [name,subject,num]=sample.get(chosen);
+    frame.dataset.view=chosen;
+    frame.dataset.flash=(++flash%2===0?'a':'b');
+    label.textContent=name;
+    index.textContent='KAMERA '+num;
+    frame.setAttribute('aria-label','Przykładowy kadr: '+subject);
+    for(const entry of buttons)entry.setAttribute('aria-pressed',String(entry===button));
+  });
+})();
