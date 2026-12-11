@@ -24,7 +24,44 @@
     hour.value = time;
     slider.setAttribute('aria-valuetext', time + ', ' + detail);
   }
-  slider.addEventListener('input', update);
+
+  const play = panel.querySelector('#camera-demo-play');
+  const stop = panel.querySelector('#camera-demo-stop');
+  const reset = panel.querySelector('#camera-demo-reset');
+  let timer = null;
+  function pause() {
+    if (timer !== null) clearInterval(timer);
+    timer = null;
+    play.disabled = false;
+    stop.disabled = true;
+  }
+  play.addEventListener('click', () => {
+    if (timer !== null) return;
+    if (slider.valueAsNumber === hours.length - 1) slider.value = '0';
+    update();
+    play.disabled = true;
+    stop.disabled = false;
+    timer = setInterval(() => {
+      slider.stepUp();
+      update();
+      if (slider.valueAsNumber === hours.length - 1) pause();
+    }, 1700);
+  });
+  stop.addEventListener('click', pause);
+  reset.addEventListener('click', () => { pause(); slider.value = '0'; update(); });
+  slider.addEventListener('wheel', (event) => {
+    if (document.activeElement !== slider || event.ctrlKey) return;
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    if (!delta) return;
+    const before = slider.valueAsNumber;
+    if (delta > 0) slider.stepUp(); else slider.stepDown();
+    if (slider.valueAsNumber === before) return;
+    event.preventDefault();
+    pause();
+    update();
+  }, {passive:false});
+  slider.addEventListener('input', () => { pause(); update(); });
+
   camera.addEventListener('change', update);
   update();
   controls.hidden = false;
