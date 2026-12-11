@@ -1,0 +1,58 @@
+/* One entry page only. Static visual highlights, no animation or external assets. */
+.hs-vitrine .hs-route-header .actions{display:flex;gap:.45rem}
+.hs-vitrine .hs-route-header .actions .btn{min-height:44px}
+.hs-vitrine .hs-route-header .hs-home-account{display:inline-flex;align-items:center;gap:.36em;background:#251c15;border-color:#804722;color:#ffad73;white-space:nowrap}
+.hs-vitrine .hs-route-header .hs-home-account:hover{background:#3a2618;color:#ffd2af}
+.hs-home .hs-home-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:clamp(1.7rem,5vw,5.25rem);padding:clamp(2rem,4.2vw,4.25rem) 0}
+.hs-home-hero::before{content:"";position:absolute;inset:0 calc((min(1180px,100vw) - 100vw)/2) 0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 74% 43%,#8c461f38,transparent 58%),radial-gradient(ellipse at 4% 5%,#6f361e1f,transparent 53%)}
+.hs-home-kicker{display:flex;align-items:center;gap:.5rem;color:#ffc299;font-size:.81rem;font-weight:720;letter-spacing:.065em;text-transform:uppercase;margin:0 0 .85rem}
+.hs-home-kicker>span{display:inline-block;width:.44rem;height:.44rem;flex:none;border-radius:50%;background:#ff8b38;box-shadow:0 0 .72rem #ff8b3899}
+.hs-home-hero h1{font-size:clamp(2.35rem,5vw,4.85rem);line-height:1.04;letter-spacing:-.05em;margin:0 0 1.15rem;font-weight:820;text-wrap:balance}
+.hs-home-hero h1 em{color:#ffa35f;font-style:normal;text-shadow:0 0 1.9rem #ee7e3136}
+.hs-home-intro{max-width:48ch;color:#e0d9d3;line-height:1.62;font-size:clamp(1rem,1.42vw,1.13rem);margin:0 0 1.35rem}
+.hs-home-ctas{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.hs-home .hs-home-download{display:inline-flex;min-height:52px;padding:.65rem 1rem;gap:.64rem;align-items:center;justify-content:center;background:#ff923f;color:#1b1009;border-color:#ffb786;border-radius:.65rem;font-weight:810;box-shadow:0 .35rem 1.5rem #ff862c44}
+.hs-home .hs-home-download:hover{background:#ffac6a;box-shadow:0 .35rem 1.9rem #ff862c62}
+.hs-home-download svg{flex:none}
+.hs-home .hs-home-show{display:inline-flex;min-height:48px;align-items:center;gap:.5rem;border-radius:.65rem}
+.hs-home-requirements{margin:.8rem 0 0;font-size:.83rem;color:#cfc0b6}
+.hs-home-requirements a{color:#ffc49c;text-decoration:underline;text-underline-offset:.18em}
+.hs-home-shot{width:100%;margin:0;min-width:0;background:#1a1817;border:1px solid #6d4532;border-radius:1rem;box-shadow:0 0 3rem #de762e29;overflow:hidden}
+.hs-home-framebar,.hs-home-shot figcaption{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:.4rem;padding:.7rem .8rem;font-size:.71rem}
+.hs-home-framebar{border-bottom:1px solid #52372c;letter-spacing:.055em}
+.hs-home-framebar>span{color:#ffb185}
+.hs-home-shot figcaption{color:#f5eee8;border-top:1px solid #52372c}
+.hs-home-shot figcaption span{color:#c6bbb3}
+.hs-home-shot-link{display:block;position:relative;outline-offset:-3px}
+.hs-home-shot img{display:block;width:100%;height:auto}
+.hs-home-enlarge{position:absolute;right:.7rem;bottom:.6rem;padding:.3rem .6rem;border-radius:.45rem;background:#181614;color:#ffe5d4;border:1px solid #c1835d;font-size:.75rem}
+.hs-home-preview{padding:1.5rem 0 2.1rem;border-top:1px solid #513529}
+.hs-home-preview-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:.65rem;margin:0 0 1rem}
+.hs-home-preview-heading h2{margin:0}
+.hs-home-preview .live-preview{max-width:none;width:100%;min-width:0}
+@media(min-width:1101px) and (max-width:1350px){
+  .hs-vitrine .hs-route-header .mainnav a,.hs-vitrine .hs-route-header .actions .btn{font-size:.77rem;padding-inline:.47rem}
+}
+@media(max-width:850px){
+  .hs-home .hs-home-hero{grid-template-columns:1fr;padding-block:1.7rem 2.3rem}
+  .hs-home-hero::before{inset-inline:0}
+  .hs-home-hero h1{font-size:clamp(2.25rem,8vw,4.3rem)}
+}
+@media(max-width:450px){
+  .hs-vitrine .hs-route-header .bar{row-gap:.1rem}
+  .hs-vitrine .hs-route-header .mainnav,.hs-vitrine .hs-route-header .actions{width:100%;justify-content:center;gap:.22rem}
+  .hs-vitrine .hs-route-header .actions .btn{font-size:.75rem;padding-inline:.48rem}
+  .hs-home .hs-home-hero{padding-block:1.25rem 1.6rem;gap:1.25rem}
+  .hs-home-kicker{font-size:.67rem}
+  .hs-home-hero h1{font-size:clamp(2rem,8.5vw,2.7rem);margin-bottom:.75rem}
+  .hs-home-intro{font-size:.96rem}
+  .hs-home .hs-home-download{width:100%;min-height:49px}
+  .hs-home-shot figcaption{display:grid}
+}
+
+.hs-vitrine .hs-route-header .hs-home-account svg,.hs-home .hs-home-download svg{width:1.2rem;height:1.2rem;max-width:1.2rem;max-height:1.2rem;flex:none}
+.hs-home-dialog{width:min(calc(100% - 1.5rem),54rem);max-width:unset;max-height:90dvh;padding:.65rem;background:#1a1817;border:1px solid #a16545;border-radius:.9rem;color:#fcf2eb;overflow:auto}
+.hs-home-dialog::backdrop{background:#0b0a09c9}
+.hs-home-dialog img{display:block;width:100%;height:auto;border-radius:.4rem}
+.hs-home-zoom-head{display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin-bottom:.6rem;font-size:.95rem}
+.hs-home-zoom-head button{font-size:1.45rem;min-width:44px;min-height:44px}
