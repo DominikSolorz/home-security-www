@@ -1,0 +1,28 @@
+/* Shared wayfinding. No JavaScript, media downloads or animation. */
+.hs-route-header--brand-center .actions{display:flex;gap:.45rem}
+.hs-route-header--brand-center .actions .btn{min-height:44px}
+.hs-route-header--brand-center .actions .hs-home-account{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:#251c15;border-color:#804722;color:#ffb985;white-space:nowrap}
+.hs-route-header--brand-center .actions .hs-home-account:hover{background:#3a2618;color:#ffd2af}
+.hs-route-header--brand-center .actions .hs-home-account svg{display:block;width:17px;height:17px;flex:none}
+.hs-page-path{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.92fr);align-items:center;gap:clamp(.85rem,3vw,2rem);margin-block:clamp(1.35rem,4vw,2.65rem);padding:clamp(1rem,3vw,1.65rem);text-align:left;color:#f6f4f1;background:radial-gradient(ellipse at 2% 5%,#75371245,transparent 71%),#1d1916;border:1px solid #6a4530;border-radius:.9rem}
+.hs-page-path__text{min-width:0}
+.hs-page-path .hs-page-path__eyebrow{margin:0 0 .45rem;color:#ffc090;font-size:.74rem;font-weight:800;letter-spacing:.085em;text-transform:uppercase}
+.hs-page-path h2{margin:0 0 .45rem;font-size:clamp(1.23rem,2.4vw,1.75rem);line-height:1.16;text-wrap:balance}
+.hs-page-path p:not(.hs-page-path__eyebrow){margin:0;max-width:60ch;color:#dbd1c9;font-size:.96rem;line-height:1.55}
+.hs-page-path__links{display:grid;gap:.5rem;min-width:0}
+.hs-page-path .hs-page-path__link{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:46px;padding:.55rem .8rem;border:1px solid #a36941;border-radius:.55rem;color:#ffe0c8;background:#3a2418;font-size:.93rem;font-weight:720;line-height:1.35;text-decoration:none}
+.hs-page-path .hs-page-path__link--subtle{background:#1b1816;border-color:#6a4e3d;color:#f1d9c8}
+.hs-page-path .hs-page-path__link:hover{background:#50311f;color:#fff4ea;text-decoration:underline;text-underline-offset:.18em}
+.hs-page-path__link svg{flex:0 0 17px}
+@media(min-width:1101px) and (max-width:1350px){
+  .hs-route-header--brand-center .mainnav a,.hs-route-header--brand-center .actions .btn{font-size:.77rem;padding-inline:.46rem}
+}
+@media(max-width:680px){
+  .hs-page-path{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:450px){
+  .hs-route-header--brand-center .actions{max-width:100%;gap:.25rem}
+  .hs-route-header--brand-center .actions .btn{font-size:.75rem;padding-inline:.45rem}
+  .hs-route-header--brand-center .actions .hs-home-account{gap:.25rem}
+  .hs-route-header--brand-center .actions .hs-home-account svg{width:15px;height:15px}
+}

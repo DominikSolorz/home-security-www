@@ -13,3 +13,21 @@
 .hs-win__card .hs-win__download:hover{background:#ffac6a}
 .hs-win__card .hs-win__download .hs-win__system-icon{position:static;width:21px;height:21px;min-width:21px;min-height:21px;max-width:21px;max-height:21px;flex:0 0 21px}
 .hs-win__card .hs-win__download span{min-width:0}
+
+/* A clear, lightweight download landing page. */
+.hs-win .hs-win__hero{text-align:left;gap:clamp(1.35rem,4vw,3rem);background:radial-gradient(ellipse at 62% 7%,#71361452,transparent 68%),#211813}
+.hs-win .hs-win__hero h1{max-width:17ch;font-size:clamp(2rem,4.55vw,4.1rem);line-height:1.06;letter-spacing:-.043em;font-weight:820;text-wrap:balance}
+.hs-win .hs-win__hero h1 em{display:block;color:#ffb17a;font-style:normal;text-shadow:0 0 1.65rem #ed772652}
+.hs-win .hs-win__hero .hs-guide-hero__lead{margin-inline:0;max-width:45ch}
+.hs-win .hs-win__card{background:#211b16;border:1px solid #9a613d;box-shadow:0 0 2.2rem #e9792830}
+.hs-win__facts{display:flex;gap:.35rem;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 .9rem}
+.hs-win__facts li{margin:0;padding:.28rem .52rem;border:1px solid #6c4a31;border-radius:.36rem;background:#2c231c;color:#f9d3b6;font-size:.8rem}
+.hs-win__card .hs-win__phone{margin:.75rem 0 0;color:#e6d3c4;font-size:.86rem;line-height:1.5}
+.hs-win__phone a{color:#ffc692;text-underline-offset:.18em}
+.hs-win__jump{display:flex;flex-wrap:wrap;gap:.38rem;margin-block:.6rem 1.15rem}
+.hs-win__jump a{background:#1f1b18;border:1px solid #654735;border-radius:.45rem;min-height:44px;padding:.45rem .7rem;display:inline-flex;align-items:center;color:#ffca9e;text-decoration:none;font-size:.88rem}
+.hs-win__jump a:hover{background:#3a291d;text-decoration:underline}
+.hs-win__preview figure a{display:block;border-radius:.65rem}
+.hs-win__preview figure img{border:1px solid #81573b}
+@media(max-width:850px){.hs-win .hs-win__hero h1{max-width:25ch}}
+@media(max-width:450px){.hs-win .hs-win__hero h1{font-size:clamp(1.95rem,8.3vw,2.65rem)}.hs-win__jump a{font-size:.8rem;padding-inline:.55rem}}
