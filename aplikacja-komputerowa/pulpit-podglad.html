@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#141414"><title>Podgląd panelu · Czujny Kadr</title><link rel="icon" type="image/svg+xml" href="../strona-www/assets/img/favicon-dyzur-55.svg"><link rel="stylesheet" href="/strona-www/assets/css/pakiety/podglad.css?v=fdb67365ed09"><script type="module" src="./assets/js/panel-projekt.mjs"></script></head>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#141414"><meta name="description" content="Przykładowy panel aplikacji Czujny Kadr na Windows. Poznaj układ monitoringu na ilustracji, bez dostępu do prywatnych kamer."><title>Podgląd panelu · Czujny Kadr</title><link rel="icon" type="image/svg+xml" href="../strona-www/assets/img/favicon-dyzur-55.svg"><link rel="stylesheet" href="/strona-www/assets/css/pakiety/podglad.css?v=fdb67365ed09"><script type="module" src="./assets/js/panel-projekt.mjs?v=20261212-awatar"></script></head>
 <body><a class="skip" href="#tresc">Przejdź do treści</a>
 <div class="app" id="app">
 <header class="top"><a class="brand" href="/strona-www/">
@@ -10,7 +10,7 @@
 <div class="dash-content"><div class="title-row"><h1 id="heading-pulpit" tabindex="-1">Pulpit</h1><a class="subtle" href="./panel.html">O panelu Czujnego Kadru</a></div>
 <div class="camera-panel">
 <div class="camera-stage" id="camera-stage" tabindex="0" aria-label="Obraz kamery. Prawy przycisk myszy otwiera menu: pełny ekran, ustawienia, dźwięk, nagrywanie. Na ekranie dotykowym przycisk Ustawienia kamery na obrazie.">
-<img id="sample" fetchpriority="high" src="./assets/img/panel-przyklad.webp" width="1500" height="844" alt="Przykładowy kadr z kamery przy wejściu">
+<picture><source media="(max-width: 550px)" srcset="./assets/img/panel-przyklad-800.webp"><img id="sample" fetchpriority="high" src="./assets/img/panel-przyklad.webp" width="1500" height="844" alt="Przykładowy kadr z kamery przy wejściu"></picture>
 <video id="local-video" autoplay muted playsinline hidden aria-label="Lokalny podgląd aparatu"></video>
 <span id="camera-badge" class="camera-badge">Przykładowy kadr</span>
 <button type="button" id="exit-theater" class="exit-theater" hidden>Wróć do trybu okna</button>
@@ -76,7 +76,7 @@
 <div class="profil-photo">
 <div class="profil-preview" id="pcAvatarPreview" hidden><p class="notice">Podgląd nowego zdjęcia</p><img id="pcAvatarPreviewImg" alt="Podgląd nowego zdjęcia profilowego"></div>
 <div class="profil-head">
-<button class="profil-avatar" id="pcAvatarBtn" type="button" aria-label="Zmień zdjęcie profilowe" title="Kliknij, aby zmienić zdjęcie"><span id="pcAvatarInitials" aria-hidden="true" hidden>?</span><img id="pcAvatarImg" src="./assets/img/awatar.jpg" alt="Zdjęcie profilowe"></button>
+<button class="profil-avatar" id="pcAvatarBtn" type="button" aria-label="Zmień zdjęcie profilowe" title="Kliknij, aby zmienić zdjęcie"><span id="pcAvatarInitials" aria-hidden="true">U</span><img id="pcAvatarImg" alt="Zdjęcie profilowe" hidden></button>
 <div><h2 id="pcProfileNameHeading">Użytkownik</h2><p class="notice" id="pcAvatarStatus" role="status">Zdjęcie profilowe — kliknij awatar albo „Zmień zdjęcie”.</p><p class="notice" id="pcAvatarPlaceholderNote" hidden>Brak zdjęcia — w kole pokazywane są inicjały z imienia i nazwiska.</p></div>
 <input id="pcAvatarInput" type="file" accept="image/*" hidden>
 </div>

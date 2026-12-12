@@ -197,7 +197,7 @@ function init(){
   pcAvatarStatus=$('pcAvatarStatus'), pcAvatarNote=$('pcAvatarPlaceholderNote'),
   pcNameInput=$('pcProfileName'), pcNameHeading=$('pcProfileNameHeading');
  let pcPending=null, pcHasPending=false, pcHasPendingName=false;
- function pcInitialsFromName(name){const parts=String(name||'').trim().split(/\s+/).filter(Boolean);if(!parts.length)return '?';return (parts[0].charAt(0)+(parts[1]?parts[1].charAt(0):'')).toUpperCase();}
+ function pcInitialsFromName(name){const parts=String(name||'').trim().split(/\s+/).filter(Boolean);if(!parts.length)return 'U';return (parts[0].charAt(0)+(parts[1]?parts[1].charAt(0):'')).toUpperCase();}
  function pcUpdateNameUI(){const name=pcNameInput?pcNameInput.value.trim():'';if(pcNameHeading)pcNameHeading.textContent=name||'Użytkownik';if(pcAvatarInitials)pcAvatarInitials.textContent=pcInitialsFromName(name);}
  function pcShowPhoto(url){pcAvatarImg.src=url;pcAvatarImg.hidden=false;pcAvatarInitials.hidden=true;if(pcAvatarNote)pcAvatarNote.hidden=true;}
  function pcShowInitials(){pcAvatarImg.removeAttribute('src');pcAvatarImg.hidden=true;pcAvatarInitials.hidden=false;if(pcAvatarNote)pcAvatarNote.hidden=false;}
@@ -236,9 +236,8 @@ function init(){
   try{
    const a=localStorage.getItem(pcAvatarKey);
    if(a)pcShowPhoto(a);
-   else if(a==='')pcShowInitials();
-   else{pcAvatarInitials.hidden=true;if(pcAvatarNote)pcAvatarNote.hidden=true;}
-  }catch{pcAvatarInitials.hidden=true;if(pcAvatarNote)pcAvatarNote.hidden=true;}
+   else pcShowInitials();
+  }catch{pcShowInitials();}
  }
 summary();route(location.hash.slice(1),false,false);sync();
 }
