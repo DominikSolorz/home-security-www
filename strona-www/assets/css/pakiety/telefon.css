@@ -252,7 +252,7 @@ img,svg,video{max-width:100%;height:auto}
 @media(max-width:600px){.platform-cards{grid-template-columns:1fr}}
 
 /* Four illustrative photos share a single sprite; no live camera is accessed. */
-.example-camera-photo{display:block;width:100%;aspect-ratio:3/2;background-color:var(--card);background-image:url("/strona-www/assets/img/kamery-przyklady.webp");background-size:200% 200%;background-repeat:no-repeat}
+.example-camera-photo{display:block;width:100%;aspect-ratio:3/2;background-color:var(--card);background-image:url("/strona-www/assets/img/czujny-cztery-kamery.webp");background-size:200% 200%;background-repeat:no-repeat}
 .example-camera-photo[data-camera-view="wejscie"]{background-position:left top}
 .example-camera-photo[data-camera-view="ogrod"]{background-position:right top}
 .example-camera-photo[data-camera-view="garaz"]{background-position:left bottom}
@@ -426,7 +426,7 @@ body.app.has-bottom-nav{padding-bottom:72px;}
 .app-profile-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-left:auto;}
 .app-profile-bar .who{color:var(--mob-muted);font-size:.9rem;}
 
-@media (max-width: 650px){.example-camera-photo{background-image:url("/strona-www/assets/img/kamery-przyklady-male.webp")}}
+@media (max-width: 650px){.example-camera-photo{background-image:url("/strona-www/assets/img/czujny-cztery-kamery-male.webp")}}
 
 /* strona-www/assets/css/route-theme.css */
 /* One black/orange route palette; status indicators and timelines keep their semantic colors. */
@@ -483,3 +483,54 @@ body{background:var(--bg);color:var(--ink)}
   .hs-route-header--brand-center .mainnav{grid-column:1;grid-row:2;justify-self:center;justify-content:center}
   .hs-route-header--brand-center .actions{grid-column:1;grid-row:3;justify-self:center;justify-content:center}
 }
+
+/* strona-www/assets/css/czujny-kadr-edition.css */
+/* Shared Canva edition: same tone across public guides, documents and examples. */
+.ck-edition,.hs-home{--ck-paper:#1e211e;--ck-line:#545244;--ck-accent:#ffaa66;--ck-text:#f9f2e8;--ck-muted:#d7cbbd}
+.ck-edition .hs-guide-hero,.ck-edition .standalone{
+ border:1px solid var(--ck-line);border-radius:1.15rem;
+ background:radial-gradient(ellipse at 90% 5%,#6a432936,transparent 55%),var(--ck-paper);
+}
+.ck-edition .hs-guide-hero h1,.ck-edition .standalone h1{letter-spacing:-.037em;text-wrap:balance;color:var(--ck-text)}
+.ck-edition .hs-guide-hero__lead,.ck-edition .legal-lead{color:var(--ck-muted)}
+.ck-edition .hs-guide-hero__eyebrow,.ck-edition .standalone>small{color:#ffd4aa}
+.ck-edition .hs-route-help-card,.ck-edition .hs-page-path,.ck-edition .hs-win__card{
+ border-color:var(--ck-line);border-radius:.9rem;background-color:#20231f;
+}
+.ck-edition .hs-win__card{background-image:none}
+.ck-edition .standalone a:focus-visible,.ck-edition summary:focus-visible,.ck-task-cards a:focus-visible,.ck-showcase a:focus-visible{outline:2px solid #ffbc84;outline-offset:3px}
+.ck-document .legal-clause{max-width:76ch}
+.ck-document .hs-legal-contents{background:#242824;border-color:var(--ck-line);border-left:3px solid #ffad70;border-radius:.65rem}
+.ck-document .hs-legal-contents ul{row-gap:.42rem}
+.ck-document .legal-clause h2[id]{scroll-margin-top:8rem}
+.ck-edition .ck-guide-photo{margin:1rem 0 1.15rem;width:min(100%,36rem);border:1px solid var(--ck-line);border-radius:.85rem;overflow:hidden;background:#171916}
+.ck-guide-photo img{width:100%;height:auto;display:block}
+.ck-guide-photo figcaption,.ck-showcase figcaption{padding:.68rem .85rem;color:#ebded2;font-size:.86rem}
+.ck-edition .ck-faq{margin:.65rem 0;border:1px solid var(--ck-line);border-radius:.7rem;background:#1a1d1b;padding:0 .9rem}
+.ck-faq summary{font-weight:730;line-height:1.4;padding:.8rem .12rem;cursor:pointer}
+.ck-faq summary::marker{color:#ffaa66}
+.ck-faq p{margin:0;padding:0 .1rem .85rem}
+.ck-recording-key{max-width:36rem;margin:1.15rem 0 .25rem;padding:.85rem;background:#191c19;border:1px solid var(--ck-line);border-radius:.7rem}
+.ck-recording-key>div:first-child,.ck-showcase figcaption{display:flex;justify-content:space-between;align-items:center;gap:.45rem;flex-wrap:wrap}
+.ck-recording-key span,.ck-recording-key ul{font-size:.83rem;color:#e2d4c7}
+.ck-recording-track{display:grid;grid-template-columns:3fr 2fr 4fr;gap:7%;background:#272c26;margin:.55rem 0;padding:.28rem;border-radius:.3rem}
+.ck-recording-track i{height:.40rem;background:#ffad70;border-radius:.3rem}
+.ck-recording-key ul{display:flex;flex-wrap:wrap;gap:.4rem 1.15rem;list-style:none;padding:0;margin:0}
+.ck-showcase{margin:0;border:1px solid #5b5443;border-radius:1.12rem;background:#1d211e;overflow:hidden;box-shadow:0 12px 40px #090a09a0}
+.ck-showcase img{display:block;width:100%;height:auto}
+.ck-showcase figcaption a{color:#ffd1aa;display:inline-block;text-decoration:underline;text-underline-offset:.2em}
+.hs-home .hs-home-hero h1{font-size:clamp(2rem,4.25vw,4.05rem);text-wrap:initial}
+.hs-home .hs-home-hero h1 em{color:#ffaa66;text-shadow:none}
+.ck-task-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem;margin:0 0 1.75rem}
+.ck-task-cards a{position:relative;display:grid;gap:.32rem;align-content:start;padding:1.1rem 2rem 1rem 1rem;background:#202421;border:1px solid #535448;border-radius:.85rem;color:#f8f2ea;text-decoration:none}
+.ck-task-cards a:hover{border-color:#ff9b55;background:#292b24}
+.ck-task-cards a>span:not(.ck-arrow){font-size:.77rem;letter-spacing:.065em;text-transform:uppercase;color:#ffba8d;font-weight:720}
+.ck-task-cards strong{font-size:1.03rem}
+.ck-task-cards p{margin:0;color:#ddd1c7;font-size:.91rem;line-height:1.46}
+.ck-arrow{color:#ffba8d;position:absolute;top:.94rem;right:.92rem}
+.ck-dashboard .camera-panel,.ck-dashboard .title-row{border-color:#645544}
+.ck-dashboard #camera-badge{background:#201c16;color:#ffddbe}
+@media(max-width:850px){.hs-home .hs-home-hero h1{font-size:clamp(2.15rem,6.65vw,3.8rem)}}
+@media(max-width:670px){.ck-task-cards{grid-template-columns:1fr;gap:.55rem}.ck-task-cards a{padding:.72rem 2rem .72rem .8rem}}
+
+.ck-showcase figcaption a svg{vertical-align:middle;margin-left:.14em}

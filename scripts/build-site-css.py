@@ -39,6 +39,10 @@ groups = {
  'telefon': ([BASE, MOBILE, THEME], ['aplikacja-mobilna/index.html']),
 }
 
+EDITION = CSS + 'czujny-kadr-edition.css'
+for sources, _pages in groups.values():
+    sources.append(EDITION)
+
 def local_path(owner, href):
     val = urlsplit(href).path
     return val.lstrip('/') if val.startswith('/') else posixpath.normpath(

@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#141414"><meta name="description" content="Przykładowy panel aplikacji Czujny Kadr na Windows. Poznaj układ monitoringu na ilustracji, bez dostępu do prywatnych kamer."><title>Podgląd panelu · Czujny Kadr</title><link rel="icon" type="image/svg+xml" href="../strona-www/assets/img/favicon-dyzur-55.svg"><link rel="stylesheet" href="/strona-www/assets/css/pakiety/podglad.css?v=fdb67365ed09"><script type="module" src="./assets/js/panel-projekt.mjs?v=20261212-awatar"></script></head>
-<body><a class="skip" href="#tresc">Przejdź do treści</a>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#141414"><meta name="description" content="Przykładowy panel aplikacji Czujny Kadr na Windows. Poznaj układ monitoringu na ilustracji, bez dostępu do prywatnych kamer."><title>Podgląd panelu · Czujny Kadr</title><link rel="icon" type="image/svg+xml" href="../strona-www/assets/img/favicon-dyzur-55.svg"><link rel="stylesheet" href="/strona-www/assets/css/pakiety/podglad.css?v=222c9ce87d54"><script type="module" src="./assets/js/panel-projekt.mjs?v=20261212-awatar"></script></head>
+<body class="ck-edition ck-dashboard"><a class="skip" href="#tresc">Przejdź do treści</a>
 <div class="app" id="app">
 <header class="top"><a class="brand" href="/strona-www/">
 <img src="../strona-www/assets/img/logo-dyzur-55.svg" width="32" height="35" alt=""><span>CZUJNY KADR<small>PUBLICZNY PRZYKŁAD PANELU</small></span></a><div class="top-actions"><button type="button" id="full-app">⛶ Pełny ekran programu</button><button type="button" class="button" data-view-target="profil">Przykład profilu</button><a class="button logout" href="https://konto.linktalk.cloud/logowanie" title="Otwórz prawdziwe logowanie do swojego konta">Zaloguj do swojego konta</a></div></header>
 <main id="tresc">
 <section id="view-pulpit" class="view dashboard" aria-labelledby="heading-pulpit">
 <aside class="sidebar"><span>Główny widok</span><button type="button" aria-current="page" data-view-target="pulpit"><span aria-hidden="true">⌂</span> Pulpit</button></aside>
-<div class="dash-content"><div class="title-row"><h1 id="heading-pulpit" tabindex="-1">Pulpit</h1><a class="subtle" href="./panel.html">O panelu Czujnego Kadru</a></div>
+<div class="dash-content"><div class="title-row"><h1 id="heading-pulpit" tabindex="-1">Przykładowy pulpit</h1><a class="subtle" href="./panel.html">O panelu Czujnego Kadru</a></div>
 <div class="camera-panel">
 <div class="camera-stage" id="camera-stage" tabindex="0" aria-label="Obraz kamery. Prawy przycisk myszy otwiera menu: pełny ekran, ustawienia, dźwięk, nagrywanie. Na ekranie dotykowym przycisk Ustawienia kamery na obrazie.">
-<picture><source media="(max-width: 550px)" srcset="./assets/img/panel-przyklad-800.webp"><img id="sample" fetchpriority="high" src="./assets/img/panel-przyklad.webp" width="1500" height="844" alt="Przykładowy kadr z kamery przy wejściu"></picture>
+<picture><source media="(max-width: 550px)" srcset="/strona-www/assets/img/czujny-kadr-panel-maly.webp"><img id="sample" fetchpriority="high" src="/strona-www/assets/img/czujny-kadr-panel.webp" width="900" height="506" alt="Przykładowy kadr z kamery przy wejściu"></picture>
 <video id="local-video" autoplay muted playsinline hidden aria-label="Lokalny podgląd aparatu"></video>
-<span id="camera-badge" class="camera-badge">Przykładowy kadr</span>
+<span id="camera-badge" class="camera-badge">Ilustracja pokazowa</span>
 <button type="button" id="exit-theater" class="exit-theater" hidden>Wróć do trybu okna</button>
 <button type="button" id="stage-settings" class="stage-settings-btn" aria-haspopup="menu">⚙ Ustawienia kamery</button>
 </div>
