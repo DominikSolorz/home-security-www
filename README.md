@@ -19,3 +19,10 @@ Publiczna strona informacyjna Home Security. Prywatne konta, nagrania i poświad
 ## Wdrożenie
 
 GitHub Pages: gałąź `main`, katalog główny. `CNAME` i `.nojekyll` pozostają na miejscu. Witryna nie wpływa na instalację programu Windows ani serwis kont.
+
+### Pakiety CSS strony
+
+Edytuj źródła w katalogach `assets/css`, a potem uruchom
+`python3 scripts/build-site-css.py`. Dołącz zaktualizowane pakiety CSS i odnośniki
+HTML do tej samej zmiany. Sprawdzenie aktualności:
+`python3 scripts/build-site-css.py --check`. Starsze adresy przekierowujące nie są pakowane.
